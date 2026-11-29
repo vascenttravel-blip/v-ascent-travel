@@ -3,30 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-ASCENT TRAVEL | Flights, Visa, Emigration, OK to Board & Visa Stamping</title>
-  <meta name="description" content="V-ASCENT TRAVEL Deoria — Live flight search, tourist & work visas, Gulf emigration, OK to Board (OTB), Visa Stamping (Abu Dhabi, Kuwait, Saudi Arabia) and verifiable Dummy Tickets." />
+  <title>V ASCENT TRAVEL | Luxury Flights, Visa, Emigration, OK to Board & Visa Stamping</title>
+  <meta name="description" content="V ASCENT TRAVEL Deoria — Live flight search, tourist & work visas, Gulf emigration, OK to Board (OTB), Visa Stamping (Abu Dhabi, Kuwait, Saudi Arabia) and verifiable Dummy Tickets." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Google Identity Services -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
     :root {
-      --bg-navy: #071329;
-      --bg-navy-2: #0c1b36;
-      --bg-maroon: #1a0b10;
-      --bg-card: #10192b;
-      --bg-card-2: #161118;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-gold: rgba(232, 193, 112, 0.35);
-      --gold: #e8c170;
-      --gold-strong: #f2cd7c;
-      --blue: #0a66ff;
-      --blue-hover: #0052d9;
-      --green: #25d366;
-      --text: #f3f6fc;
-      --muted: #9eb0cc;
-      --radius: 14px;
+      /* Etihad-Inspired Luxury Palette */
+      --primary-dark: #181818;      /* Deep Obsidian Black */
+      --secondary-dark: #242424;    /* Charcoal Grey */
+      --page-bg: #F9F7F4;           /* Warm Ivory / Off-White */
+      --card-bg: #FFFFFF;           /* Pure Crisp White */
+      --accent-gold: #C69C47;       /* Desert Gold */
+      --accent-hover: #9A7B3E;      /* Champagne Bronze */
+      --accent-glow: #E5C167;       /* Bright Gold Highlight */
+      --border-light: #E5E0D8;      /* Clean Warm Card Border */
+      --text-on-dark: #FFFFFF;      /* Pure White */
+      --text-primary: #181818;      /* Primary Text on Light */
+      --text-secondary: #555555;    /* Secondary Text on Light */
+      --loader-bg: #111111;         /* Matte Black VIP Loader */
+      --wa-green: #25D366;
+
+      /* Typography */
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     * {
@@ -40,11 +47,17 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg-navy);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: var(--font-sans);
+      background-color: var(--page-bg);
+      color: var(--text-primary);
+      line-height: 1.6;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif-title {
+      font-family: var(--font-serif);
+      letter-spacing: 0.01em;
     }
 
     a {
@@ -52,8 +65,11 @@
       text-decoration: none;
     }
 
+    button, input, select {
+      font-family: var(--font-sans);
+    }
+
     button {
-      font-family: inherit;
       cursor: pointer;
     }
 
@@ -61,107 +77,214 @@
       width: 100%;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 20px;
     }
 
-    /* ================= HEADER ================= */
+    /* ================= VIP DARK GEOMETRIC GOLDEN LOADER ================= */
+    .vip-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--loader-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .vip-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .vip-geo-svg {
+      width: 112px;
+      height: 112px;
+      filter: drop-shadow(0 0 12px rgba(198, 156, 71, 0.4));
+    }
+
+    .geo-line {
+      fill: none;
+      stroke: url(#goldSpineGrad);
+      stroke-width: 1.15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      animation: drawSpine 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .geo-line.delay-1 {
+      animation-delay: 0.28s;
+      opacity: 0.85;
+    }
+
+    .geo-line.delay-2 {
+      animation-delay: 0.56s;
+      opacity: 0.65;
+    }
+
+    .geo-core {
+      fill: var(--accent-glow);
+      animation: corePulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes drawSpine {
+      0% {
+        stroke-dashoffset: 260;
+        opacity: 0.25;
+      }
+      50% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: -260;
+        opacity: 0.25;
+      }
+    }
+
+    @keyframes corePulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); transform-origin: center; }
+      50% { opacity: 1; transform: scale(1.08); transform-origin: center; }
+    }
+
+    .vip-loader-brand {
+      color: var(--text-on-dark);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      text-align: center;
+      padding-left: 0.42em;
+    }
+
+    .vip-loader-sub {
+      color: var(--accent-gold);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-top: -12px;
+    }
+
+    /* ================= HEADER / NAVBAR ================= */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(7, 19, 41, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background-color: var(--primary-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 66px;
-      padding: 8px 0;
+      gap: 14px;
+      min-height: 70px;
+      padding: 10px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2b1a0c, #5c3a14);
-      border: 1px solid var(--border-gold);
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(198, 156, 71, 0.65);
+      background: var(--secondary-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--gold-strong);
-      letter-spacing: 0.5px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-on-dark);
+      letter-spacing: 1px;
     }
 
     .brand-name {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: var(--gold-strong);
-      line-height: 1.1;
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--text-on-dark); /* Strictly Crisp White */
+      line-height: 1.15;
     }
 
     .brand-sub {
       display: block;
       font-size: 10px;
       font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      margin-top: 2px;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 16px;
       margin-left: auto;
     }
 
-    /* Services Dropdown */
+    /* Services Dropdown with Gold Hover Underline */
     .services-dropdown {
       position: relative;
     }
 
     .services-btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(232, 193, 112, 0.12);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-strong);
-      font-size: 13px;
+      padding: 8px 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-on-dark);
+      font-size: 13.5px;
       font-weight: 600;
-      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .services-btn:hover {
-      background: rgba(232, 193, 112, 0.22);
+    .services-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-gold);
+      transition: width 0.25s ease;
+    }
+
+    .services-btn:hover::after,
+    .services-btn[aria-expanded="true"]::after {
+      width: 100%;
     }
 
     .services-menu {
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 12px);
       right: 0;
-      min-width: 215px;
-      background: #0c1931;
-      border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 6px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      min-width: 230px;
+      background: var(--primary-dark);
+      border: 1px solid rgba(198, 156, 71, 0.35);
+      border-radius: 6px;
+      padding: 8px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
       display: none;
       flex-direction: column;
       gap: 2px;
@@ -173,20 +296,21 @@
     }
 
     .services-menu a {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 10px 12px;
-      border-radius: 8px;
       font-size: 13.5px;
       font-weight: 500;
-      color: var(--text);
-      transition: background 0.15s, color 0.15s;
+      color: var(--text-on-dark);
+      border-radius: 4px;
+      transition: background 0.18s, color 0.18s;
     }
 
     .services-menu a:hover {
-      background: rgba(232, 193, 112, 0.14);
-      color: var(--gold-strong);
+      background: var(--secondary-dark);
+      color: var(--accent-gold);
     }
 
     /* Google Sign-In Container (Far Right) */
@@ -200,12 +324,12 @@
       display: none;
       align-items: center;
       gap: 8px;
-      padding: 4px 10px 4px 5px;
+      padding: 4px 12px 4px 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
+      background: var(--secondary-dark);
+      border: 1px solid rgba(198, 156, 71, 0.45);
       font-size: 12px;
-      color: var(--text);
+      color: var(--text-on-dark);
     }
 
     .user-chip img {
@@ -218,115 +342,163 @@
     .signout-btn {
       background: none;
       border: none;
-      color: var(--gold);
+      color: var(--accent-gold);
       font-size: 11px;
       font-weight: 600;
       margin-left: 4px;
       padding: 2px 4px;
     }
 
-    /* ================= HERO & FLIGHT SEARCH ================= */
-    .hero {
-      background: radial-gradient(circle at 85% 20%, rgba(10, 102, 255, 0.18), transparent 45%),
-                  linear-gradient(180deg, #071329 0%, #0b1b38 100%);
-      padding: 22px 0 36px;
-      border-bottom: 1px solid var(--border);
+    /* ================= HERO SECTION ================= */
+    .hero-wrapper {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(198, 156, 71, 0.16), transparent 46%),
+        linear-gradient(180deg, #181818 0%, #22201D 100%);
+      color: var(--text-on-dark);
+      padding: 34px 0 92px;
+      position: relative;
     }
 
     .hero-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
     }
 
     .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13.5px;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-size: 13px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--border);
-      color: var(--text);
-      transition: all 0.2s;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-on-dark);
+      transition: all 0.2s ease;
     }
 
     .hero-pill.active,
     .hero-pill:hover {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #181818;
+    }
+
+    .hero-content {
+      max-width: 760px;
     }
 
     .hero-title {
-      font-size: clamp(24px, 4vw, 38px);
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      margin-bottom: 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--text-on-dark); /* Strictly Crisp White */
+      margin-bottom: 10px;
     }
 
     .hero-sub {
-      font-size: 14px;
-      color: var(--gold);
-      margin-bottom: 20px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 18px;
+    }
+
+    /* 3-Dot Hero Slider */
+    .hero-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+
+    .hero-dot.active {
+      width: 26px;
+      background: var(--accent-gold);
+    }
+
+    /* ================= FLOATING WHITE SEARCH CARD ================= */
+    .search-float-wrap {
+      margin-top: -62px;
+      position: relative;
+      z-index: 20;
+      padding-bottom: 24px;
     }
 
     .search-card {
-      background: rgba(12, 25, 51, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(24, 24, 24, 0.08);
     }
 
     .search-top-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .select-mini {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 8px;
+      background: var(--page-bg);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 6px;
       font-size: 13px;
+      font-weight: 600;
       outline: none;
     }
 
-    .select-mini option {
-      background: #0c1931;
-      color: #fff;
+    .select-mini:focus {
+      border-color: var(--accent-gold);
     }
 
     .search-grid {
       display: grid;
       grid-template-columns: 1fr auto 1fr 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
       align-items: stretch;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .field-box {
-      background: #ffffff;
-      color: #0b162c;
-      border-radius: 10px;
-      padding: 8px 12px;
+      background: var(--page-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 9px 13px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      transition: border-color 0.2s;
+    }
+
+    .field-box:focus-within {
+      border-color: var(--accent-gold);
+      background: var(--card-bg);
     }
 
     .field-box label {
       font-size: 11px;
       font-weight: 700;
-      color: #5b6b85;
-      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
     }
 
     .field-box input,
@@ -336,45 +508,54 @@
       background: transparent;
       font-size: 14px;
       font-weight: 600;
-      color: #0b162c;
+      color: var(--text-primary);
       width: 100%;
     }
 
     .swap-btn {
       align-self: center;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: #0b162c;
-      font-weight: 800;
+      border: 1px solid var(--border-light);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-weight: 700;
       font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .swap-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-hover);
     }
 
     .search-bottom-grid {
       display: grid;
-      grid-template-columns: 1fr 200px;
-      gap: 10px;
-      margin-bottom: 12px;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .btn-search {
-      background: var(--blue);
-      color: #fff;
+      background: var(--accent-gold);
+      color: #181818;
       border: none;
-      border-radius: 10px;
-      font-size: 15px;
+      border-radius: 8px;
+      font-size: 14.5px;
       font-weight: 700;
-      padding: 13px 20px;
-      transition: background 0.2s;
+      letter-spacing: 0.04em;
+      padding: 14px 22px;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
     .btn-search:hover {
-      background: var(--blue-hover);
+      background: var(--accent-hover);
+      color: var(--text-on-dark);
+      transform: translateY(-1px);
     }
 
     .search-options {
@@ -382,7 +563,7 @@
       flex-wrap: wrap;
       gap: 14px;
       font-size: 12.5px;
-      color: var(--muted);
+      color: var(--text-secondary);
       margin-bottom: 12px;
       align-items: center;
     }
@@ -394,6 +575,11 @@
       cursor: pointer;
     }
 
+    .search-options input[type="radio"],
+    .search-options input[type="checkbox"] {
+      accent-color: var(--accent-gold);
+    }
+
     .quick-routes {
       display: flex;
       flex-wrap: wrap;
@@ -402,29 +588,32 @@
     }
 
     .route-chip {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--page-bg);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
       font-size: 12px;
-      padding: 5px 11px;
+      font-weight: 500;
+      padding: 6px 12px;
       border-radius: 999px;
-      transition: background 0.15s, border-color 0.15s;
+      transition: all 0.18s;
     }
 
     .route-chip:hover {
-      background: rgba(10, 102, 255, 0.25);
-      border-color: var(--blue);
+      border-color: var(--accent-gold);
+      background: rgba(198, 156, 71, 0.12);
     }
 
     .search-hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 12px;
     }
 
     /* Live Flight Results */
     #flightResultsWrap {
-      margin-top: 18px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
       display: none;
     }
 
@@ -432,7 +621,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -443,10 +632,10 @@
     }
 
     .flight-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 14px 16px;
+      background: var(--page-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -457,15 +646,16 @@
     .flight-airline {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 170px;
+      gap: 12px;
+      min-width: 175px;
     }
 
     .flight-airline img {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
       background: #fff;
+      border: 1px solid var(--border-light);
       padding: 3px;
       object-fit: contain;
     }
@@ -480,28 +670,21 @@
     .flight-price-box {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       margin-left: auto;
     }
 
     .price-tag {
       font-size: 20px;
-      font-weight: 800;
-      color: var(--gold-strong);
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
-    /* ================= SECTIONS ================= */
+    /* ================= SECTIONS (UNIFORM WARM IVORY) ================= */
     .section {
-      padding: 44px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-maroon {
-      background: linear-gradient(180deg, #1b0b10 0%, #11090d 100%);
-    }
-
-    .section-navy {
-      background: linear-gradient(180deg, #08142b 0%, #0b1831 100%);
+      padding: 52px 0;
+      background-color: var(--page-bg);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .section-head {
@@ -509,93 +692,118 @@
       align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 12px;
+      margin-bottom: 26px;
     }
 
-    .section-title {
-      font-size: clamp(22px, 3vw, 28px);
-      font-weight: 800;
-      color: var(--gold-strong);
+    .section-kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
       margin-bottom: 4px;
     }
 
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.6vw, 38px);
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
     .section-sub {
-      font-size: 13.5px;
-      color: var(--muted);
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #f2cd7c, #d4a348);
-      color: #161006;
-      border: none;
-      border-radius: 9px;
-      padding: 9px 15px;
+      background: var(--accent-gold);
+      color: #181818;
+      border: 1px solid var(--accent-gold);
+      border-radius: 6px;
+      padding: 9px 16px;
       font-size: 13px;
       font-weight: 700;
-      transition: transform 0.15s, filter 0.15s;
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
     }
 
     .btn-gold:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--text-on-dark);
     }
 
     /* ================= BEST FARES ================= */
     .fares-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
     .fare-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .fare-card:hover {
+      border-color: var(--accent-gold);
+      box-shadow: 0 12px 28px rgba(24, 24, 24, 0.06);
     }
 
     .badge-intl {
       display: inline-block;
       width: fit-content;
-      background: var(--blue);
-      color: #fff;
+      background: rgba(198, 156, 71, 0.14);
+      color: var(--accent-hover);
+      border: 1px solid rgba(198, 156, 71, 0.35);
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
     }
 
     .fare-route {
-      font-size: 16px;
+      font-family: var(--font-serif);
+      font-size: 22px;
       font-weight: 700;
+      color: var(--text-primary);
       margin-bottom: 2px;
     }
 
     .fare-codes {
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 12.5px;
+      color: var(--text-secondary);
     }
 
     .fare-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
     }
 
     .rate-table-wrap {
       overflow-x: auto;
-      background: rgba(16, 25, 43, 0.7);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
     }
 
     table.rate-table {
@@ -606,17 +814,18 @@
 
     table.rate-table th,
     table.rate-table td {
-      padding: 12px 14px;
+      padding: 14px 16px;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-light);
     }
 
     table.rate-table th {
-      color: var(--gold);
-      font-size: 12px;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      background: rgba(255, 255, 255, 0.03);
+      letter-spacing: 0.08em;
+      background: rgba(249, 247, 244, 0.7);
     }
 
     table.rate-table tr:last-child td {
@@ -626,43 +835,43 @@
     /* ================= VISA CARDS (12 DESTINATIONS) ================= */
     .visa-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
     }
 
     .visa-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
 
     .visa-card:hover {
-      border-color: var(--border-gold);
+      border-color: var(--accent-gold);
       transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(24, 24, 24, 0.06);
     }
 
     .visa-banner {
-      height: 112px;
-      padding: 14px;
+      padding: 18px 18px 14px;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      background: linear-gradient(135deg, #11264d, #241328);
-      border-bottom: 1px solid var(--border);
-      position: relative;
+      background: var(--primary-dark);
+      color: var(--text-on-dark);
+      border-bottom: 2px solid var(--accent-gold);
     }
 
     .flag-circle {
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid var(--border-gold);
+      background: var(--page-bg);
+      border: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -670,8 +879,13 @@
       flex-shrink: 0;
     }
 
+    .visa-banner .flag-circle {
+      background: var(--secondary-dark);
+      border-color: rgba(198, 156, 71, 0.45);
+    }
+
     .visa-body {
-      padding: 14px;
+      padding: 16px 18px 18px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -679,14 +893,19 @@
     }
 
     .visa-country {
-      font-size: 17px;
-      font-weight: 800;
-      color: #fff;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-on-dark);
     }
 
     .visa-meta {
-      font-size: 12.5px;
-      color: var(--muted);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .visa-meta strong {
+      color: var(--text-primary);
     }
 
     .visa-foot {
@@ -694,26 +913,31 @@
       align-items: center;
       justify-content: space-between;
       margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
     }
 
     /* ================= EMIGRATION (6 GULF COUNTRIES) ================= */
     .emi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
     .emi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 14px;
-      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .emi-card:hover {
+      border-color: var(--accent-gold);
     }
 
     .emi-top {
@@ -722,18 +946,25 @@
       justify-content: space-between;
     }
 
+    .emi-top h3 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
     .notice-box {
-      background: rgba(232, 193, 112, 0.08);
-      border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 12.5px;
-      color: #e6d5b1;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
       line-height: 1.65;
     }
 
     .notice-box strong {
-      color: var(--gold-strong);
+      color: var(--text-primary);
     }
 
     /* ================= OK TO BOARD (OTB) ================= */
@@ -744,33 +975,33 @@
     }
 
     .otb-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 14px;
-      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 20px;
     }
 
     .otb-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .otb-head h3 {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--gold-strong);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
     .otb-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border-light);
       font-size: 13.5px;
     }
 
@@ -781,18 +1012,20 @@
     .airline-pill {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
+      color: var(--text-primary);
+      font-weight: 500;
     }
 
     .airline-dot {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(232, 193, 112, 0.14);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-strong);
+      background: var(--page-bg);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-hover);
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -801,67 +1034,75 @@
 
     .otb-rate {
       font-weight: 700;
-      color: #fff;
+      color: var(--text-primary);
     }
 
     /* ================= VISA STAMPING (3 COUNTRIES) ================= */
     .stamping-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .stamping-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 14px;
-      padding: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .stamping-card:hover {
+      border-color: var(--accent-gold);
+      box-shadow: 0 12px 28px rgba(24, 24, 24, 0.06);
     }
 
     .stamping-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
     }
 
     .stamping-country {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--gold-strong);
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
     .stamping-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(232, 193, 112, 0.14);
-      color: var(--gold-strong);
-      border: 1px solid var(--border-gold);
-      width: fit-content;
+      border-radius: 4px;
+      background: rgba(198, 156, 71, 0.14);
+      color: var(--accent-hover);
+      margin-top: 2px;
     }
 
     .stamping-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       font-size: 13px;
-      color: var(--muted);
+      color: var(--text-secondary);
     }
 
     .stamping-list li {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      gap: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--border-light);
     }
 
     .stamping-list li:last-child {
@@ -869,37 +1110,37 @@
     }
 
     .stamping-list strong {
-      color: #fff;
+      color: var(--text-primary);
     }
 
     /* ================= DUMMY TICKET (COMPACT) ================= */
     .dummy-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 24px;
     }
 
     .dummy-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .dummy-badge {
       font-size: 12px;
       font-weight: 600;
       padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--gold-strong);
+      border-radius: 4px;
+      background: var(--page-bg);
+      border: 1px solid var(--border-light);
+      color: var(--accent-hover);
     }
 
     .dummy-rows {
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
 
     .dummy-row {
@@ -907,42 +1148,43 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--page-bg);
+      border: 1px solid var(--border-light);
     }
 
     .dummy-label {
       font-size: 15px;
       font-weight: 700;
-      color: #fff;
+      color: var(--text-primary);
     }
 
     .dummy-note {
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 12.5px;
+      color: var(--text-secondary);
       display: block;
     }
 
     .dummy-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
 
     .dummy-price {
       font-size: 18px;
-      font-weight: 800;
-      color: var(--gold-strong);
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
     /* ================= COMPACT CONTACT FOOTER ================= */
     .site-footer {
-      background: #050d1d;
-      padding: 26px 0 82px;
-      border-top: 1px solid var(--border-gold);
+      background-color: var(--primary-dark);
+      color: var(--text-on-dark);
+      padding: 32px 0 86px;
+      border-top: 2px solid var(--accent-gold);
     }
 
     .contact-compact {
@@ -950,32 +1192,41 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--text-on-dark);
     }
 
     .contact-items {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 20px;
+      gap: 10px 22px;
       font-size: 13px;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.72);
     }
 
     .contact-items a {
-      color: #fff;
+      color: var(--text-on-dark);
       font-weight: 600;
+      transition: color 0.2s;
     }
 
     .contact-items a:hover {
-      color: var(--gold-strong);
+      color: var(--accent-gold);
     }
 
     .footer-copy {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 12px;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.55);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -985,20 +1236,26 @@
     /* Floating WhatsApp */
     .wa-float {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
+      right: 18px;
+      bottom: 18px;
       z-index: 1100;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--green);
-      color: #06210f;
-      font-weight: 800;
-      font-size: 13.5px;
-      padding: 11px 16px;
+      background: var(--primary-dark);
+      color: var(--text-on-dark);
+      border: 1px solid var(--accent-gold);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 18px;
       border-radius: 999px;
-      border: none;
-      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .wa-float:hover {
+      background: var(--accent-gold);
+      color: #181818;
     }
 
     /* Responsive */
@@ -1019,32 +1276,54 @@
 
     @media (max-width: 560px) {
       .brand-name {
-        font-size: 14.5px;
+        font-size: 13px;
+        letter-spacing: 0.12em;
       }
-      .brand-badge {
+      .brand-mark {
         width: 34px;
         height: 34px;
-        font-size: 14px;
-      }
-      .services-btn {
-        padding: 7px 11px;
-        font-size: 12px;
+        font-size: 16px;
       }
       .search-grid {
         grid-template-columns: 1fr;
+      }
+      .search-card {
+        padding: 18px;
       }
     }
   </style>
 </head>
 <body>
 
+  <!-- ================= VIP DARK GEOMETRIC GOLDEN LOADER ================= -->
+  <div class="vip-loader" id="vipLoader" role="status" aria-live="polite">
+    <svg class="vip-geo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="goldSpineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#C69C47" />
+          <stop offset="50%" stop-color="#E5C167" />
+          <stop offset="100%" stop-color="#9A7B3E" />
+        </linearGradient>
+      </defs>
+      <!-- Outer Faceted Diamond -->
+      <polygon class="geo-line" points="60,8 112,60 60,112 8,60" />
+      <!-- Inner Geometric Facets (Etihad-inspired Spines) -->
+      <polygon class="geo-line delay-1" points="60,22 98,60 60,98 22,60" />
+      <polyline class="geo-line delay-2" points="60,8 42,60 60,112 78,60 60,8" />
+      <polyline class="geo-line delay-1" points="8,60 60,42 112,60 60,78 8,60" />
+      <circle class="geo-core" cx="60" cy="60" r="2.6" />
+    </svg>
+    <div class="vip-loader-brand">V ASCENT TRAVEL</div>
+    <div class="vip-loader-sub" id="vipLoaderText">Preparing Your Journey</div>
+  </div>
+
   <!-- ================= HEADER ================= -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#flights" class="brand">
-        <div class="brand-badge">VA</div>
+        <div class="brand-mark">VA</div>
         <div>
-          <span class="brand-name">V-ASCENT TRAVEL</span>
+          <span class="brand-name">V ASCENT TRAVEL</span>
           <span class="brand-sub">Flights • Visa • Gulf Services</span>
         </div>
       </a>
@@ -1056,14 +1335,14 @@
             Services ▾
           </button>
           <div class="services-menu" id="servicesMenu">
-            <a href="#flights">✈️ Flights <span>→</span></a>
-            <a href="#best-fares">🔥 Best Fares <span>→</span></a>
-            <a href="#visa">🛂 Visa <span>→</span></a>
-            <a href="#emigration">🛡️ Emigration <span>→</span></a>
-            <a href="#ok-to-board">✅ OK to Board <span>→</span></a>
-            <a href="#visa-stamping">📌 Visa Stamping <span>→</span></a>
-            <a href="#dummy-ticket">🎫 Dummy Ticket <span>→</span></a>
-            <a href="#contact">📞 Contact Us <span>→</span></a>
+            <a href="#flights">Flights <span>→</span></a>
+            <a href="#best-fares">Best Fares <span>→</span></a>
+            <a href="#visa">Visa <span>→</span></a>
+            <a href="#emigration">Emigration <span>→</span></a>
+            <a href="#ok-to-board">OK to Board <span>→</span></a>
+            <a href="#visa-stamping">Visa Stamping <span>→</span></a>
+            <a href="#dummy-ticket">Dummy Ticket <span>→</span></a>
+            <a href="#contact">Contact Us <span>→</span></a>
           </div>
         </div>
 
@@ -1080,19 +1359,32 @@
     </div>
   </header>
 
-  <!-- ================= HERO & LIVE FLIGHT SEARCH ================= -->
-  <section class="hero" id="flights">
+  <!-- ================= HERO BANNER ================= -->
+  <section class="hero-wrapper" id="flights">
     <div class="container">
       <div class="hero-pills">
-        <a href="#flights" class="hero-pill active">✈️ Flights</a>
-        <a href="#visa" class="hero-pill">🛂 Visa</a>
-        <a href="#emigration" class="hero-pill">🛡️ Emigration</a>
-        <a href="#ok-to-board" class="hero-pill">✅ OK to Board</a>
+        <a href="#flights" class="hero-pill active">Flights</a>
+        <a href="#visa" class="hero-pill">Visa</a>
+        <a href="#emigration" class="hero-pill">Emigration</a>
+        <a href="#ok-to-board" class="hero-pill">OK to Board</a>
       </div>
 
-      <h1 class="hero-title">Visas on time, handled end-to-end.</h1>
-      <p class="hero-sub">Live flight fares, detailed visa cards, transparent pricing &amp; fast WhatsApp support.</p>
+      <div class="hero-content">
+        <h1 class="hero-title" id="heroTitle">Visas on time, handled end-to-end.</h1>
+        <p class="hero-sub" id="heroSub">Live flight fares, detailed visa cards, transparent pricing &amp; fast WhatsApp support.</p>
 
+        <div class="hero-dots" aria-label="Hero Highlights">
+          <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FLOATING WHITE FLIGHT SEARCH WIDGET ================= -->
+  <div class="search-float-wrap">
+    <div class="container">
       <div class="search-card">
         <div class="search-top-row">
           <select id="tripType" class="select-mini" aria-label="Trip Type">
@@ -1145,7 +1437,7 @@
               <option value="5">5 Adults</option>
             </select>
           </div>
-          <button type="button" class="btn-search" id="searchFlightsBtn">Search</button>
+          <button type="button" class="btn-search" id="searchFlightsBtn">Search Flights</button>
         </div>
 
         <div class="search-options">
@@ -1177,20 +1469,21 @@
         <!-- Live Search Results -->
         <div id="flightResultsWrap">
           <div class="results-header">
-            <h3 id="resultsTitle" style="font-size:16px; color: var(--gold-strong);">Live Flight Results</h3>
-            <span id="resultsStatus" style="font-size:12.5px; color: var(--muted);"></span>
+            <h3 id="resultsTitle" style="font-size:22px; color: var(--text-primary);">Live Flight Results</h3>
+            <span id="resultsStatus" style="font-size:13px; color: var(--text-secondary);"></span>
           </div>
           <div class="flight-list" id="flightList"></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- ================= TODAY'S BEST FLIGHT FARES ================= -->
-  <section class="section section-maroon" id="best-fares">
+  <section class="section" id="best-fares">
     <div class="container">
       <div class="section-head">
         <div>
+          <span class="section-kicker">Curated Deals</span>
           <h2 class="section-title">Today's Best Flight Fares</h2>
           <p class="section-sub">Visual deals + quick rate table. Instant confirmation on WhatsApp.</p>
         </div>
@@ -1215,10 +1508,11 @@
   </section>
 
   <!-- ================= VISA SECTION (12 DESTINATIONS) ================= -->
-  <section class="section section-navy" id="visa">
+  <section class="section" id="visa">
     <div class="container">
       <div class="section-head">
         <div>
+          <span class="section-kicker">Global Visas</span>
           <h2 class="section-title">Tourist &amp; Visit Visas (12 Destinations)</h2>
           <p class="section-sub">Fast documentation, transparent pricing &amp; dedicated WhatsApp assistance.</p>
         </div>
@@ -1229,10 +1523,11 @@
   </section>
 
   <!-- ================= EMIGRATION SECTION (6 GULF COUNTRIES) ================= -->
-  <section class="section section-maroon" id="emigration">
+  <section class="section" id="emigration">
     <div class="container">
       <div class="section-head">
         <div>
+          <span class="section-kicker">Gulf Clearance</span>
           <h2 class="section-title">Gulf Emigration Services (6 Countries)</h2>
           <p class="section-sub">ECR passport emigration clearance assistance for K.S.A., Qatar, Oman, Bahrain, Kuwait &amp; UAE.</p>
         </div>
@@ -1247,10 +1542,11 @@
   </section>
 
   <!-- ================= OK TO BOARD (OTB) SECTION ================= -->
-  <section class="section section-navy" id="ok-to-board">
+  <section class="section" id="ok-to-board">
     <div class="container">
       <div class="section-head">
         <div>
+          <span class="section-kicker">Airline Clearance</span>
           <h2 class="section-title">OK to Board (OTB) Rate Chart</h2>
           <p class="section-sub">Airline-wise OTB charges for UAE, Oman, Qatar &amp; Bahrain (informational rate display).</p>
         </div>
@@ -1261,10 +1557,11 @@
   </section>
 
   <!-- ================= VISA STAMPING (3 COUNTRIES) ================= -->
-  <section class="section section-maroon" id="visa-stamping">
+  <section class="section" id="visa-stamping">
     <div class="container">
       <div class="section-head">
         <div>
+          <span class="section-kicker">Embassy Services</span>
           <h2 class="section-title">Visa Stamping</h2>
           <p class="section-sub">Reliable embassy visa stamping services for Abu Dhabi, Kuwait &amp; Saudi Arabia.</p>
         </div>
@@ -1275,10 +1572,11 @@
   </section>
 
   <!-- ================= DUMMY TICKET (COMPACT) ================= -->
-  <section class="section section-navy" id="dummy-ticket">
+  <section class="section" id="dummy-ticket">
     <div class="container">
       <div class="section-head">
         <div>
+          <span class="section-kicker">Instant Reservations</span>
           <h2 class="section-title">Dummy Ticket</h2>
           <p class="section-sub">Flight &amp; hotel reservation for visa application and immigration proof.</p>
         </div>
@@ -1286,9 +1584,9 @@
 
       <div class="dummy-box">
         <div class="dummy-badges">
-          <span class="dummy-badge">⚡ Instant Delivery</span>
-          <span class="dummy-badge">✅ Verifiable PNR</span>
-          <span class="dummy-badge">🛂 Valid for Visa &amp; Embassy</span>
+          <span class="dummy-badge">Instant Delivery</span>
+          <span class="dummy-badge">Verifiable PNR</span>
+          <span class="dummy-badge">Valid for Visa &amp; Embassy</span>
         </div>
 
         <div class="dummy-rows" id="dummyRows"></div>
@@ -1301,19 +1599,19 @@
     <div class="container">
       <div class="contact-compact">
         <div>
-          <strong style="color: var(--gold-strong); font-size: 16px;">V-ASCENT TRAVEL</strong>
-          <div style="font-size: 12px; color: var(--muted);">Deoria, Uttar Pradesh 274001</div>
+          <div class="footer-brand">V ASCENT TRAVEL</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px;">Deoria, Uttar Pradesh 274001</div>
         </div>
 
         <div class="contact-items">
-          <span>📞 Call / WhatsApp: <a href="tel:+916390630017">+91 63906 30017</a></span>
-          <span>📞 Alternate: <a href="tel:+916390639035">+91 63906 39035</a></span>
-          <span>✉️ Email: <a href="mailto:vascenttravel@gmail.com">vascenttravel@gmail.com</a></span>
+          <span>Call / WhatsApp: <a href="tel:+916390630017">+91 63906 30017</a></span>
+          <span>Alternate: <a href="tel:+916390639035">+91 63906 39035</a></span>
+          <span>Email: <a href="mailto:vascenttravel@gmail.com">vascenttravel@gmail.com</a></span>
         </div>
       </div>
 
       <div class="footer-copy">
-        <span>© <span id="yearNow"></span> V-ASCENT TRAVEL. All rights reserved.</span>
+        <span>© <span id="yearNow"></span> V ASCENT TRAVEL. All rights reserved.</span>
         <span>Flights • Visa • Emigration • OK to Board • Visa Stamping • Dummy Ticket</span>
       </div>
     </div>
@@ -1321,7 +1619,7 @@
 
   <!-- Floating WhatsApp Button -->
   <button type="button" class="wa-float" id="floatingWaBtn">
-    💬 WhatsApp Us
+    WhatsApp Concierge
   </button>
 
   <script>
@@ -1332,6 +1630,60 @@
     const SECTOR_MARKUP = 299; // Hidden per-sector markup
 
     let currentUser = null;
+
+    /* ================= VIP LOADER CONTROLS ================= */
+    const vipLoader = document.getElementById("vipLoader");
+    const vipLoaderText = document.getElementById("vipLoaderText");
+
+    function showVipLoader(label = "Loading...") {
+      vipLoaderText.textContent = label;
+      vipLoader.classList.remove("hidden");
+    }
+
+    function hideVipLoader() {
+      vipLoader.classList.add("hidden");
+    }
+
+    window.addEventListener("load", () => {
+      initGoogleSignIn();
+      setTimeout(hideVipLoader, 650);
+    });
+
+    /* ================= HERO 3-DOT SLIDER ================= */
+    const HERO_SLIDES = [
+      {
+        title: "Visas on time, handled end-to-end.",
+        sub: "Live flight fares, detailed visa cards, transparent pricing & fast WhatsApp support."
+      },
+      {
+        title: "Gulf flights & emigration, made effortless.",
+        sub: "Direct assistance for K.S.A., UAE, Qatar, Oman, Bahrain & Kuwait travelers."
+      },
+      {
+        title: "Embassy visa stamping & instant dummy tickets.",
+        sub: "Verifiable PNR reservations and dedicated concierge support from Deoria."
+      }
+    ];
+
+    let activeSlide = 0;
+    const heroTitleEl = document.getElementById("heroTitle");
+    const heroSubEl = document.getElementById("heroSub");
+    const heroDots = document.querySelectorAll(".hero-dot");
+
+    function setHeroSlide(index) {
+      activeSlide = index;
+      heroTitleEl.textContent = HERO_SLIDES[index].title;
+      heroSubEl.textContent = HERO_SLIDES[index].sub;
+      heroDots.forEach((d, i) => d.classList.toggle("active", i === index));
+    }
+
+    heroDots.forEach(dot => {
+      dot.addEventListener("click", () => setHeroSlide(Number(dot.dataset.slide)));
+    });
+
+    setInterval(() => {
+      setHeroSlide((activeSlide + 1) % HERO_SLIDES.length);
+    }, 5500);
 
     /* ================= EDITABLE DATA LISTS ================= */
     const BEST_FARES = [
@@ -1520,8 +1872,6 @@
       }
     }
 
-    window.addEventListener("load", initGoogleSignIn);
-
     document.getElementById("signOutBtn").addEventListener("click", () => {
       localStorage.removeItem("vascent_google_user");
       renderUserUI(null);
@@ -1558,12 +1908,12 @@
       const faresGrid = document.getElementById("bestFaresGrid");
       const faresTable = document.getElementById("bestFaresTable");
       BEST_FARES.forEach(item => {
-        const msg = `Hello V-ASCENT TRAVEL, I want to book the ${item.route} flight deal (Starting ₹${item.fare.toLocaleString("en-IN")}).`;
+        const msg = `Hello V ASCENT TRAVEL, I want to book the ${item.route} flight deal (Starting ₹${item.fare.toLocaleString("en-IN")}).`;
         const card = document.createElement("div");
         card.className = "fare-card";
         card.innerHTML = `
           <div>
-            <span class="badge-intl">✈️ ${item.type}</span>
+            <span class="badge-intl">${item.type}</span>
             <div class="fare-route">${item.route}</div>
             <div class="fare-codes">${item.codes}</div>
           </div>
@@ -1579,8 +1929,8 @@
         tr.innerHTML = `
           <td><strong>${item.route}</strong></td>
           <td>${item.type}</td>
-          <td style="color:var(--gold-strong); font-weight:700;">₹${item.fare.toLocaleString("en-IN")}</td>
-          <td><button type="button" class="btn-gold" style="padding:6px 12px; font-size:12px;">Book</button></td>
+          <td style="font-weight:700;">₹${item.fare.toLocaleString("en-IN")}</td>
+          <td><button type="button" class="btn-gold" style="padding:6px 14px; font-size:12px;">Book</button></td>
         `;
         tr.querySelector("button").addEventListener("click", () => openWhatsApp(msg));
         faresTable.appendChild(tr);
@@ -1601,12 +1951,12 @@
             <div class="visa-meta"><strong>Processing:</strong> ${v.time}</div>
             <div class="visa-foot">
               <span class="price-tag" style="font-size:17px;">${v.fee}</span>
-              <button type="button" class="btn-gold" style="padding:7px 12px; font-size:12px;">Apply on WhatsApp</button>
+              <button type="button" class="btn-gold" style="padding:7px 12px; font-size:12px;">Apply Now</button>
             </div>
           </div>
         `;
         card.querySelector("button").addEventListener("click", () => {
-          openWhatsApp(`Hello V-ASCENT TRAVEL, I want to apply for ${v.country} Visa (${v.type} - ${v.fee}). Please share document requirements.`);
+          openWhatsApp(`Hello V ASCENT TRAVEL, I want to apply for ${v.country} Visa (${v.type} - ${v.fee}). Please share document requirements.`);
         });
         visaGrid.appendChild(card);
       });
@@ -1618,14 +1968,14 @@
         card.className = "emi-card";
         card.innerHTML = `
           <div class="emi-top">
-            <h3 style="font-size:17px; color:var(--gold-strong);">${c.name}</h3>
+            <h3>${c.name}</h3>
             <div class="flag-circle">${c.flag}</div>
           </div>
-          <p style="font-size:13px; color:var(--muted);">${c.info}</p>
+          <p style="font-size:13px; color:var(--text-secondary);">${c.info}</p>
           <button type="button" class="btn-gold" style="margin-top:auto;">Inquire on WhatsApp</button>
         `;
         card.querySelector("button").addEventListener("click", () => {
-          openWhatsApp(`Hello V-ASCENT TRAVEL, I need Gulf Emigration clearance assistance for ${c.name}.`);
+          openWhatsApp(`Hello V ASCENT TRAVEL, I need Gulf Emigration clearance assistance for ${c.name}.`);
         });
         emiGrid.appendChild(card);
       });
@@ -1647,7 +1997,7 @@
         card.innerHTML = `
           <div class="otb-head">
             <h3>${group.country}</h3>
-            <div class="flag-circle" style="width:32px; height:32px; font-size:17px;">${group.flag}</div>
+            <div class="flag-circle" style="width:34px; height:34px; font-size:18px;">${group.flag}</div>
           </div>
           ${rowsHtml}
         `;
@@ -1674,7 +2024,7 @@
           <button type="button" class="btn-gold" style="margin-top:auto;">Get Stamping Details</button>
         `;
         card.querySelector("button").addEventListener("click", () => {
-          openWhatsApp(`Hello V-ASCENT TRAVEL, I need Visa Stamping details and current fees for ${s.country}.`);
+          openWhatsApp(`Hello V ASCENT TRAVEL, I need Visa Stamping details and current fees for ${s.country}.`);
         });
         stampingGrid.appendChild(card);
       });
@@ -1695,7 +2045,7 @@
           </div>
         `;
         row.querySelector("button").addEventListener("click", () => {
-          openWhatsApp(`Hello V-ASCENT TRAVEL, I want a Dummy Ticket (${d.title} - ${d.price}).`);
+          openWhatsApp(`Hello V ASCENT TRAVEL, I want a Dummy Ticket (${d.title} - ${d.price}).`);
         });
         dummyRows.appendChild(row);
       });
@@ -1707,7 +2057,6 @@
     const returnBox = document.getElementById("returnBox");
     const tripTypeEl = document.getElementById("tripType");
 
-    // Default depart date: tomorrow
     const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
     departInput.min = new Date().toISOString().split("T")[0];
     departInput.value = tomorrow;
@@ -1761,9 +2110,11 @@
       const wrap = document.getElementById("flightResultsWrap");
       const list = document.getElementById("flightList");
       const status = document.getElementById("resultsStatus");
+
+      showVipLoader(`Searching Live Fares (${from} → ${to})`);
       wrap.style.display = "block";
       status.textContent = "Fetching live fares...";
-      list.innerHTML = `<div class="flight-item" style="justify-content:center; color:var(--muted);">Searching live flights for ${from} → ${to}...</div>`;
+      list.innerHTML = "";
 
       try {
         const params = new URLSearchParams({
@@ -1792,7 +2143,7 @@
             </div>
           `;
           document.getElementById("fallbackWaBtn").addEventListener("click", () => {
-            openWhatsApp(`Hello V-ASCENT TRAVEL, please check flight fare for ${from} to ${to} on ${outbound} (${adults} Adult, ${specialFare} fare).`);
+            openWhatsApp(`Hello V ASCENT TRAVEL, please check flight fare for ${from} to ${to} on ${outbound} (${adults} Adult, ${specialFare} fare).`);
           });
           return;
         }
@@ -1819,16 +2170,16 @@
           item.className = "flight-item";
           item.innerHTML = `
             <div class="flight-airline">
-              ${logo ? `<img src="${logo}" alt="${airline}" />` : `<div class="airline-dot">✈️</div>`}
+              ${logo ? `<img src="${logo}" alt="${airline}" />` : `<div class="airline-dot">VA</div>`}
               <div>
-                <div style="font-weight:700;">${airline}</div>
-                <div style="font-size:12px; color:var(--muted);">${stops}</div>
+                <div style="font-weight:700; color:var(--text-primary);">${airline}</div>
+                <div style="font-size:12px; color:var(--text-secondary);">${stops}</div>
               </div>
             </div>
             <div class="flight-times">
-              <div><strong>${from}</strong><div style="font-size:12px; color:var(--muted);">${depTime}</div></div>
-              <div style="color:var(--gold);">→</div>
-              <div><strong>${to}</strong><div style="font-size:12px; color:var(--muted);">${arrTime}</div></div>
+              <div><strong>${from}</strong><div style="font-size:12px; color:var(--text-secondary);">${depTime}</div></div>
+              <div style="color:var(--accent-hover); font-weight:700;">→</div>
+              <div><strong>${to}</strong><div style="font-size:12px; color:var(--text-secondary);">${arrTime}</div></div>
             </div>
             <div class="flight-price-box">
               <div class="price-tag">${priceDisplay}</div>
@@ -1837,7 +2188,7 @@
           `;
           item.querySelector("button").addEventListener("click", () => {
             openWhatsApp(
-              `Hello V-ASCENT TRAVEL, I want to book this flight:\nRoute: ${from} → ${to}\nDate: ${outbound}${tripType === "1" && retDate ? ` | Return: ${retDate}` : ""}\nAirline: ${airline} (${stops})\nTravelers: ${adults} Adult | Fare Type: ${specialFare}\nQuoted Fare: ${priceDisplay}`
+              `Hello V ASCENT TRAVEL, I want to book this flight:\nRoute: ${from} → ${to}\nDate: ${outbound}${tripType === "1" && retDate ? ` | Return: ${retDate}` : ""}\nAirline: ${airline} (${stops})\nTravelers: ${adults} Adult | Fare Type: ${specialFare}\nQuoted Fare: ${priceDisplay}`
             );
           });
           list.appendChild(item);
@@ -1851,14 +2202,16 @@
           </div>
         `;
         document.getElementById("errWaBtn").addEventListener("click", () => {
-          openWhatsApp(`Hello V-ASCENT TRAVEL, please share the best flight fare for ${from} to ${to} on ${outbound} (${adults} Adult).`);
+          openWhatsApp(`Hello V ASCENT TRAVEL, please share the best flight fare for ${from} to ${to} on ${outbound} (${adults} Adult).`);
         });
+      } finally {
+        hideVipLoader();
       }
     }
 
     document.getElementById("searchFlightsBtn").addEventListener("click", searchFlights);
     document.getElementById("floatingWaBtn").addEventListener("click", () => {
-      openWhatsApp("Hello V-ASCENT TRAVEL, I have an inquiry regarding Flights / Visa / Gulf Services.");
+      openWhatsApp("Hello V ASCENT TRAVEL, I have an inquiry regarding Flights / Visa / Gulf Services.");
     });
 
     document.getElementById("yearNow").textContent = new Date().getFullYear();
