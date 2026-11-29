@@ -1279,6 +1279,20 @@ var DUMMY_TICKETS = [
     }
   }
   function restart(){clearInterval(timer); timer = setInterval(function(){show((cur+1)%SLIDES.length)},5000);}
+  ["qDate", "qRet", "eDate"].forEach(function(id){
+    var inp = $(id);
+    if(!inp) return;
+    var box = inp.parentElement;
+    box.style.cursor = "pointer";
+    inp.style.cursor = "pointer";
+    box.addEventListener("click", function(){
+      if(inp.disabled) return;
+      inp.focus();
+      if(typeof inp.showPicker === "function"){
+        try{ inp.showPicker(); }catch(e){}
+      }
+    });
+  });
   show(0); restart();
 })();
 </script>
