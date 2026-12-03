@@ -1278,6 +1278,35 @@ var DUMMY_TICKETS = [
       $("heroTag").textContent = SLIDES[i].tag;
     }
   }
+  var TOP_FARE_FLIGHT_IMAGES = [
+    "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1520437358207-323b43b50729?auto=format&fit=crop&w=1200&q=85"
+  ];
+
+  function applyTopFareFlightBackgrounds() {
+    var fareCards = document.querySelectorAll(".fare-card, .best-fare-card, .fare-box, .featured-fare");
+
+    if (!fareCards.length) {
+      fareCards = document.querySelectorAll("#fares .card, .fares-grid > div");
+    }
+
+    fareCards.forEach(function(card, index) {
+      if (index >= 4) return;
+
+      var imgUrl = TOP_FARE_FLIGHT_IMAGES[index % TOP_FARE_FLIGHT_IMAGES.length];
+      var bgTarget = card.querySelector(".card-bg, .fare-bg, .graph-bg, .fare-thumb") || card;
+
+      bgTarget.style.backgroundImage = "linear-gradient(180deg, rgba(10, 14, 23, 0.42) 0%, rgba(10, 14, 23, 0.85) 100%), url('" + imgUrl + "')";
+      bgTarget.style.backgroundSize = "cover";
+      bgTarget.style.backgroundPosition = "center 35%";
+      bgTarget.style.backgroundRepeat = "no-repeat";
+      bgTarget.style.transition = "transform 0.3s ease, background 0.3s ease";
+    });
+  }
+
+  applyTopFareFlightBackgrounds();
 var COUNTRY_ISO_CODES = {
     "united arab emirates": "ae",
     "uae": "ae",
