@@ -12,7 +12,7 @@
 :root{
   --font-head:"Cinzel","Playfair Display",Georgia,serif;
   --font-serif:"Playfair Display",Georgia,serif;
-  --font-body:"Poppins","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-body:"Poppins","Segoe UI",Roboto,sans-serif;
   --bg-deep:#080A10;
   --bg-card:#0D111A;
   --bg-surface:#131826;
@@ -40,10 +40,10 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 [hidden]{display:none !important}
 
-/* Header inspired by lower reference layout */
+/* Header with Black, Gold & White Brand Styling */
 header{
   position:sticky;top:0;z-index:100;
-  background:rgba(8,10,16,0.94);
+  background:rgba(8,10,16,0.95);
   border-bottom:1px solid var(--border-gold);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
@@ -53,17 +53,20 @@ header .wrap{
   height:74px;gap:16px;
 }
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
-.logo-img{
-  height:44px;width:auto;max-width:125px;object-fit:contain;
-  border-radius:8px;border:1px solid var(--border-gold);
-  box-shadow:0 4px 14px rgba(0,0,0,0.55);display:block;
+.logo-frame{
+  height:46px;min-width:46px;padding:3px;border-radius:10px;
+  background:linear-gradient(145deg,#12151C,#07090D);
+  border:1px solid #C9A24B;
+  box-shadow:0 4px 16px rgba(0,0,0,.65), inset 0 0 10px rgba(201,162,75,.14);
+  display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
 }
+.logo-img{height:100%;width:auto;max-width:130px;object-fit:contain;border-radius:7px;display:block}
 .brand-name{
-  font-size:1.32rem;font-weight:700;
-  background:linear-gradient(135deg,#FFFFFF 25%,var(--gold-light) 85%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  white-space:nowrap;
+  font-size:1.25rem;font-weight:700;letter-spacing:.06em;
+  color:#FFFFFF;white-space:nowrap;
+  text-shadow:0 2px 10px rgba(0,0,0,0.6);
 }
+.brand-name span{color:#E6C877}
 .nav-right{display:flex;align-items:center;gap:14px;margin-left:auto}
 
 .header-phone{
@@ -532,10 +535,10 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
   .lf-card{grid-template-columns:1fr}
 }
 @media(max-width:680px){
-  .logo-img{height:34px}
+  .logo-frame{height:38px;min-width:38px}
   .sky-bar{grid-template-columns:1fr}
   .panel{left:0;right:auto;width:100%}
-  .brand-name{font-size:1.12rem}
+  .brand-name{font-size:1.1rem}
 }
 </style>
 </head>
@@ -543,8 +546,10 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
 
 <header><div class="wrap">
   <a class="brand" href="#top" id="brandLogo">
-    <img class="logo-img" id="logoImgEl" alt="V-ASCENT TRAVEL Logo">
-    <span class="brand-name" id="logoTextEl">V-ASCENT TRAVEL</span>
+    <span class="logo-frame">
+      <img class="logo-img" id="logoImgEl" src="./logo.png" alt="V-ASCENT TRAVEL Logo">
+    </span>
+    <span class="brand-name" id="logoTextEl">V-ASCENT <span>TRAVEL</span></span>
   </a>
 
   <div class="nav-right">
@@ -615,14 +620,14 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
       <div class="sky-bar">
         <div class="sky-field swap-wrap">
           <label for="qFrom">From</label>
-          <input id="qFrom" type="text" placeholder="Country, city or airport" autocomplete="off">
+          <input id="qFrom" type="text" maxlength="100" placeholder="Country, city or airport" autocomplete="off">
           <div class="ac-list" id="acFrom" hidden></div>
           <button class="swap-btn" id="qSwap" type="button" aria-label="Swap From and To">⇄</button>
         </div>
 
         <div class="sky-field">
           <label for="qTo">To</label>
-          <input id="qTo" type="text" placeholder="Country, city or airport" autocomplete="off">
+          <input id="qTo" type="text" maxlength="100" placeholder="Country, city or airport" autocomplete="off">
           <div class="ac-list" id="acTo" hidden></div>
         </div>
 
@@ -673,7 +678,7 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
     <!-- VISA PANEL (HERO) -->
     <div id="visaBox" class="sky-card" hidden>
       <div style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap">
-        <input type="text" id="visaSearch" placeholder="Search country (e.g. UAE, Oman, Saudi Arabia, Thailand)..." style="flex:1;min-width:260px;padding:12px 18px;border-radius:10px;border:1px solid var(--border-gold);background:#090C12;color:#fff;outline:none">
+        <input type="text" id="visaSearch" maxlength="80" placeholder="Search country (e.g. UAE, Oman, Saudi Arabia, Thailand)..." style="flex:1;min-width:260px;padding:12px 18px;border-radius:10px;border:1px solid var(--border-gold);background:#090C12;color:#fff;outline:none">
         <div id="visaFilters" style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="pill on" data-f="all">All 12 Visas</button>
           <button type="button" class="pill" data-f="e-visa">E-Visa</button>
@@ -773,7 +778,7 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
 </main>
 
 <footer><div class="wrap">&copy; <span id="yr"></span> V-ASCENT TRAVEL. All rights reserved.</div></footer>
-<a class="fab" id="fab" target="_blank" rel="noopener">💬 WhatsApp us</a>
+<a class="fab" id="fab" target="_blank" rel="noopener noreferrer">💬 WhatsApp us</a>
 
 <!-- VISA MODAL -->
 <div class="modal-bg" id="visaModalBg" hidden>
@@ -788,7 +793,7 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
 
 <script>
 var CONFIG = {
-  logoImg: "data:image/jpeg;base64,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",
+  logoImg: "./logo.png",
   phoneIntl: "916390630017",
   phoneShow: "+91 63906 30017",
   phoneAlt: "+91 63906 39035",
@@ -918,10 +923,29 @@ var DUMMY_TICKETS = [
 (function(){
   var $ = function(id){return document.getElementById(id)};
   var currentUser = null;
+  var lastSearchTime = 0;
+
+  function cleanText(val, maxLen){
+    return String(val || "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, maxLen || 120);
+  }
+  function escHtml(s){
+    return String(s||"").replace(/[&<>"']/g,function(ch){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];
+    });
+  }
+  function isSafeUrl(url){
+    return /^(https:\/\/|mailto:|tel:)/i.test(String(url || "").trim());
+  }
+  function safeOpenUrl(url){
+    if(!isSafeUrl(url)) return;
+    var win = window.open(url, "_blank", "noopener,noreferrer");
+    if(win){ win.opener = null; }
+  }
+
   var wa = function(msg){
-    var finalMsg = msg;
+    var finalMsg = cleanText(msg, 1200);
     if(currentUser && currentUser.name){
-      finalMsg += "\n\nSigned-in Customer: " + currentUser.name + " (" + currentUser.email + ")";
+      finalMsg += "\n\nSigned-in Customer: " + cleanText(currentUser.name, 80) + " (" + cleanText(currentUser.email, 100) + ")";
     }
     return "https://wa.me/"+CONFIG.phoneIntl+"?text="+encodeURIComponent(finalMsg);
   };
@@ -933,12 +957,11 @@ var DUMMY_TICKETS = [
     return dt.getDate() + " " + months[dt.getMonth()];
   }
 
-  /* Restore Logo Image from CONFIG */
+  /* Apply Logo from CONFIG */
   if(CONFIG.logoImg && $("logoImgEl")){
     $("logoImgEl").src = CONFIG.logoImg;
     $("logoImgEl").hidden = false;
-  } else if($("logoImgEl")){
-    $("logoImgEl").hidden = true;
+    $("logoImgEl").onerror = function(){ this.style.display = "none"; };
   }
 
   /* Copy phone number */
@@ -980,8 +1003,8 @@ var DUMMY_TICKETS = [
     var btn = $("googleSignInBtn"), chip = $("userChip");
     if(u){
       currentUser = u;
-      $("userAvatar").src = u.picture || "";
-      $("userName").textContent = (u.name || "User").split(" ")[0];
+      $("userAvatar").src = isSafeUrl(u.picture) ? u.picture : "";
+      $("userName").textContent = cleanText((u.name || "User").split(" ")[0], 30);
       btn.style.display = "none";
       chip.style.display = "inline-flex";
     } else {
@@ -991,7 +1014,7 @@ var DUMMY_TICKETS = [
     }
   }
   window.addEventListener("load", function(){
-    var saved = localStorage.getItem("vascent_google_user");
+    var saved = sessionStorage.getItem("vascent_google_user");
     if(saved){ try{ renderUser(JSON.parse(saved)); }catch(e){} }
     if(window.google && google.accounts && google.accounts.id){
       google.accounts.id.initialize({
@@ -999,8 +1022,12 @@ var DUMMY_TICKETS = [
         callback: function(res){
           try{
             var d = decodeJwt(res.credential);
-            var u = {name:d.name, email:d.email, picture:d.picture};
-            localStorage.setItem("vascent_google_user", JSON.stringify(u));
+            var u = {
+              name: cleanText(d.name, 80),
+              email: cleanText(d.email, 100),
+              picture: isSafeUrl(d.picture) ? d.picture : ""
+            };
+            sessionStorage.setItem("vascent_google_user", JSON.stringify(u));
             renderUser(u);
           }catch(e){}
         }
@@ -1011,7 +1038,7 @@ var DUMMY_TICKETS = [
     }
   });
   $("signOutBtn").onclick = function(){
-    localStorage.removeItem("vascent_google_user");
+    sessionStorage.removeItem("vascent_google_user");
     renderUser(null);
     if(window.google && google.accounts && google.accounts.id){
       google.accounts.id.disableAutoSelect();
@@ -1026,7 +1053,7 @@ var DUMMY_TICKETS = [
     plane3: svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070A12"/><stop offset="60%" stop-color="#141E30"/><stop offset="100%" stop-color="#241220"/></linearGradient></defs><rect width="1200" height="650" fill="url(#g)"/><g transform="translate(830,175) rotate(-18) scale(1.7)" fill="#E6C877" opacity=".85"><path d="M0 14 L38 10 L58 -14 L68 -14 L55 10 L82 10 L92 0 L98 0 L92 14 L98 28 L92 28 L82 18 L55 18 L68 42 L58 42 L38 18 L0 14 Z"/></g></svg>')
   };
   function bgStyle(imgUrl, artKey){
-    if(imgUrl) return "url('"+imgUrl+"')";
+    if(imgUrl && isSafeUrl(imgUrl)) return "url('"+imgUrl+"')";
     return ARTS[artKey] || ARTS.plane1;
   }
 
@@ -1038,7 +1065,7 @@ var DUMMY_TICKETS = [
 
   function bindAC(inputEl, listEl){
     function showMatches(q){
-      var val = q.toLowerCase().trim();
+      var val = cleanText(q, 80).toLowerCase();
       var matches = val ? AIRPORTS.filter(function(a){
         return a.code.toLowerCase().indexOf(val) > -1 || a.city.toLowerCase().indexOf(val) > -1 || a.name.toLowerCase().indexOf(val) > -1;
       }).slice(0, 10) : AIRPORTS.filter(function(a){
@@ -1046,7 +1073,8 @@ var DUMMY_TICKETS = [
       });
       if(!matches.length){ listEl.hidden = true; return; }
       listEl.innerHTML = matches.map(function(a){
-        return '<div class="ac-item" data-v="'+a.city+' - '+a.name+' ('+a.code+')"><div><div class="ac-city">'+a.city+'</div><div class="ac-air">'+a.name+'</div></div><span class="ac-code">'+a.code+'</span></div>';
+        var label = escHtml(a.city+' - '+a.name+' ('+a.code+')');
+        return '<div class="ac-item" data-v="'+label+'"><div><div class="ac-city">'+escHtml(a.city)+'</div><div class="ac-air">'+escHtml(a.name)+'</div></div><span class="ac-code">'+escHtml(a.code)+'</span></div>';
       }).join("");
       listEl.hidden = false;
     }
@@ -1098,9 +1126,9 @@ var DUMMY_TICKETS = [
     var flagUrl = "https://flagcdn.com/w80/" + item.code + ".png";
     return (
       '<div class="emig-card">'+
-        '<div><span class="emig-tag">'+item.tag+'</span><h3 style="margin:10px 0 6px"><img src="'+flagUrl+'" alt="'+item.title+'"> '+item.title+'</h3><p>'+item.desc+'</p></div>'+
-        '<div class="emig-foot"><div style="font-size:0.78rem;color:#CBD5E1"><span>Processing: '+item.time+'</span><strong style="display:block;font-size:0.94rem;color:var(--gold-light)">'+feeText+'</strong></div>'+
-        '<button type="button" class="btn-wa-gold" data-wamsg="'+msg.replace(/"/g,'&quot;')+'">Ask on WA</button></div>'+
+        '<div><span class="emig-tag">'+escHtml(item.tag)+'</span><h3 style="margin:10px 0 6px"><img src="'+escHtml(flagUrl)+'" alt="'+escHtml(item.title)+'"> '+escHtml(item.title)+'</h3><p>'+escHtml(item.desc)+'</p></div>'+
+        '<div class="emig-foot"><div style="font-size:0.78rem;color:#CBD5E1"><span>Processing: '+escHtml(item.time)+'</span><strong style="display:block;font-size:0.94rem;color:var(--gold-light)">'+escHtml(feeText)+'</strong></div>'+
+        '<button type="button" class="btn-wa-gold" data-wamsg="'+escHtml(msg)+'">Ask on WA</button></div>'+
       '</div>'
     );
   }).join("");
@@ -1110,12 +1138,12 @@ var DUMMY_TICKETS = [
     var flagUrl = "https://flagcdn.com/w80/" + c.code + ".png";
     var rows = c.items.map(function(it){
       var airLogo = getAirlineLogo(it.airline);
-      return '<li><span class="otb-air">'+(airLogo ? '<img src="'+airLogo+'" alt="'+it.airline+'" onerror="this.style.display=\'none\'">' : '')+it.airline+'</span><span class="otb-rate">'+inr(it.price)+'</span></li>';
+      return '<li><span class="otb-air">'+(airLogo ? '<img src="'+escHtml(airLogo)+'" alt="'+escHtml(it.airline)+'" onerror="this.style.display=\'none\'">' : '')+escHtml(it.airline)+'</span><span class="otb-rate">'+inr(it.price)+'</span></li>';
     }).join("");
     return (
       '<div class="otb-card">'+
-        '<div class="otb-head" style="background-image:linear-gradient(180deg,rgba(8,10,16,.22),rgba(13,17,26,.95)),url(\''+c.img+'\')">'+
-          '<div class="otb-title"><span class="otb-flag"><img src="'+flagUrl+'" alt="'+c.country+'"></span><h3>'+c.country+'</h3></div>'+
+        '<div class="otb-head" style="background-image:linear-gradient(180deg,rgba(8,10,16,.22),rgba(13,17,26,.95)),url(\''+escHtml(c.img)+'\')">'+
+          '<div class="otb-title"><span class="otb-flag"><img src="'+escHtml(flagUrl)+'" alt="'+escHtml(c.country)+'"></span><h3>'+escHtml(c.country)+'</h3></div>'+
         '</div>'+
         '<ul class="otb-list">'+rows+'</ul>'+
       '</div>'
@@ -1126,14 +1154,14 @@ var DUMMY_TICKETS = [
   $("stampGrid").innerHTML = VISA_STAMPING.map(function(s){
     var flagUrl = "https://flagcdn.com/w80/" + s.code + ".png";
     var rows = s.items.map(function(it){
-      return '<li><span>'+it.label+'</span><strong>'+it.fee+'</strong></li>';
+      return '<li><span>'+escHtml(it.label)+'</span><strong>'+escHtml(it.fee)+'</strong></li>';
     }).join("");
     var msg = "Hello V-ASCENT TRAVEL, I need Visa Stamping details and current fees for "+s.country+".";
     return (
       '<div class="stamp-card">'+
-        '<div class="stamp-top"><div><h3>'+s.country+'</h3><span class="emig-tag">'+s.tag+'</span></div><span class="otb-flag"><img src="'+flagUrl+'" alt="'+s.country+'"></span></div>'+
+        '<div class="stamp-top"><div><h3>'+escHtml(s.country)+'</h3><span class="emig-tag">'+escHtml(s.tag)+'</span></div><span class="otb-flag"><img src="'+escHtml(flagUrl)+'" alt="'+escHtml(s.country)+'"></span></div>'+
         '<ul class="stamp-list">'+rows+'</ul>'+
-        '<button type="button" class="btn-gold-outline" style="margin-top:auto" data-wamsg="'+msg.replace(/"/g,'&quot;')+'">Details on WhatsApp</button>'+
+        '<button type="button" class="btn-gold-outline" style="margin-top:auto" data-wamsg="'+escHtml(msg)+'">Details on WhatsApp</button>'+
       '</div>'
     );
   }).join("");
@@ -1143,15 +1171,15 @@ var DUMMY_TICKETS = [
     var msg = "Hello V-ASCENT TRAVEL, I want a Dummy Ticket ("+d.title+" - "+d.price+").";
     return (
       '<div class="dummy-row">'+
-        '<div><span class="dummy-label">'+(idx+1)+'. '+d.title+'</span><span class="dummy-note">'+d.note+'</span></div>'+
-        '<div style="display:flex;align-items:center;gap:14px"><span class="dummy-price">'+d.price+'</span><button type="button" class="btn-wa-gold" data-wamsg="'+msg.replace(/"/g,'&quot;')+'">Book on WA</button></div>'+
+        '<div><span class="dummy-label">'+(idx+1)+'. '+escHtml(d.title)+'</span><span class="dummy-note">'+escHtml(d.note)+'</span></div>'+
+        '<div style="display:flex;align-items:center;gap:14px"><span class="dummy-price">'+escHtml(d.price)+'</span><button type="button" class="btn-wa-gold" data-wamsg="'+escHtml(msg)+'">Book on WA</button></div>'+
       '</div>'
     );
   }).join("");
 
   document.addEventListener("click", function(e){
     var btn = e.target.closest("[data-wamsg]");
-    if(btn){ window.open(wa(btn.getAttribute("data-wamsg")), "_blank", "noopener"); }
+    if(btn){ safeOpenUrl(wa(btn.getAttribute("data-wamsg"))); }
   });
 
   /* Flight Controls & Clickable Dates */
@@ -1204,16 +1232,16 @@ var DUMMY_TICKETS = [
   });
 
   $("routes").innerHTML = ROUTES.map(function(r,i){
-    return '<button type="button" data-i="'+i+'">'+r[0].replace(/ \(.*\)/,"")+" → "+r[1].replace(/ \(.*\)/,"")+"</button>";
+    return '<button type="button" data-i="'+i+'">'+escHtml(r[0].replace(/ \(.*\)/,""))+" → "+escHtml(r[1].replace(/ \(.*\)/,""))+"</button>";
   }).join("");
   Array.prototype.forEach.call($("routes").children, function(b){
     b.onclick = function(){ var r = ROUTES[+b.getAttribute("data-i")]; $("qFrom").value = r[0]; $("qTo").value = r[1]; };
   });
 
   function getIata(txt){
-    var m = (txt||"").match(/\(([A-Z]{3})\)/i);
+    var m = cleanText(txt, 100).match(/\(([A-Z]{3})\)/i);
     if(m) return m[1].toUpperCase();
-    var c = (txt||"").trim();
+    var c = cleanText(txt, 100);
     if(/^[A-Z]{3}$/i.test(c)) return c.toUpperCase();
     var low = c.toLowerCase();
     for(var i=0;i<AIRPORTS.length;i++){
@@ -1223,14 +1251,15 @@ var DUMMY_TICKETS = [
     }
     return "";
   }
-  function escHtml(s){
-    return String(s||"").replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];});
-  }
 
-  /* Live Search API Engine */
+  /* Live Search API Engine with Guard */
   $("qGo").onclick = function(){
+    var now = Date.now();
+    if(now - lastSearchTime < 1500) return;
+    lastSearchTime = now;
+
     var trip = $("tripType").value, bag = $("bagType").value;
-    var f=$("qFrom").value.trim(), t=$("qTo").value.trim(), dt=$("qDate").value, rt=$("qRet").value;
+    var f=cleanText($("qFrom").value, 100), t=cleanText($("qTo").value, 100), dt=$("qDate").value, rt=$("qRet").value;
     if(!f||!t){alert("Please enter From and To cities or airports."); return;}
     if(f.toLowerCase()===t.toLowerCase()){alert("From and To cannot be the same."); return;}
     if(trip==="Round trip" && !rt){alert("Please select a return date."); return;}
@@ -1243,8 +1272,8 @@ var DUMMY_TICKETS = [
     var baseMsg = "Hello V-ASCENT TRAVEL, I want flight details.\nTrip: "+trip+"\nFrom: "+f+"\nTo: "+t+"\nDeparture: "+(dt||"Flexible")+(trip==="Round trip"?"\nReturn: "+rt:"")+"\nTravelers: "+pax.a+" Adult, "+pax.c+" Child, "+pax.i+" Infant\nClass: "+cls.value+"\nBaggage: "+bag+"\nFare type: "+sf+(prefs.length?"\nPreferences: "+prefs.join(", "):"")+"\nPlease share available flights and best fare.";
 
     var fCode = getIata(f), tCode = getIata(t);
-    if(!CONFIG.flightApiUrl || !fCode || !tCode || !dt){
-      window.open(wa(baseMsg), "_blank", "noopener");
+    if(!CONFIG.flightApiUrl || !/^https:\/\//i.test(CONFIG.flightApiUrl) || !fCode || !tCode || !dt){
+      safeOpenUrl(wa(baseMsg));
       return;
     }
 
@@ -1271,7 +1300,7 @@ var DUMMY_TICKETS = [
         btn.disabled = false; btn.textContent = "Search";
         var list = (data && data.flights) ? data.flights : [];
         if(!list.length){
-          box.innerHTML = '<div class="lf-top"><h3>No live flights found online for this date</h3></div><p class="note" style="margin-bottom:12px">Get our offline B2B &amp; special group fares directly on WhatsApp.</p><a class="btn-wa-gold" target="_blank" rel="noopener" href="'+wa(baseMsg)+'">Get Best Fare on WhatsApp</a>';
+          box.innerHTML = '<div class="lf-top"><h3>No live flights found online for this date</h3></div><p class="note" style="margin-bottom:12px">Get our offline B2B &amp; special group fares directly on WhatsApp.</p><a class="btn-wa-gold" target="_blank" rel="noopener noreferrer" href="'+escHtml(wa(baseMsg))+'">Get Best Fare on WhatsApp</a>';
           return;
         }
         var _s = (trip === "Round trip" ? 2 : 1);
@@ -1280,12 +1309,13 @@ var DUMMY_TICKETS = [
           var shownPrice = fl.price > 0 ? inr(fl.price + _adj) : "Ask on WA";
           var stopTxt = fl.stops === 0 ? "Non-stop" : (fl.stops + " Stop" + (fl.stops>1?"s":""));
           var bookMsg = "Hello V-ASCENT TRAVEL, I want to book this flight:\nAirline: "+fl.airline+(fl.flightNo?" ("+fl.flightNo+")":"")+"\nRoute: "+fl.depId+" → "+fl.arrId+"\nTrip: "+trip+"\nDate: "+dt+(trip==="Round trip"?" | Return: "+rt:"")+"\nTiming: "+fl.depTime+" - "+fl.arrTime+" ("+stopTxt+")\nTravelers: "+pax.a+" Adult, "+pax.c+" Child, "+pax.i+" Infant ("+cls.value+")\nLive Fare Shown: "+shownPrice+"\nPlease confirm booking.";
-          var autoLogo = getAirlineLogo(fl.airline) || fl.logo;
+          var rawLogo = getAirlineLogo(fl.airline) || fl.logo;
+          var autoLogo = isSafeUrl(rawLogo) ? rawLogo : "";
           return (
             '<div class="lf-card">'+
               '<div class="lf-air">'+(autoLogo ? '<img src="'+escHtml(autoLogo)+'" alt="">' : '')+'<div><b>'+escHtml(fl.airline)+'</b><small>'+escHtml(fl.flightNo)+' · '+escHtml(stopTxt)+'</small></div></div>'+
               '<div class="lf-times"><div><strong>'+escHtml(fl.depTime)+'</strong><span>'+escHtml(fl.depId)+'</span></div><div class="lf-mid">'+escHtml(fl.duration)+'</div><div><strong>'+escHtml(fl.arrTime)+'</strong><span>'+escHtml(fl.arrId)+'</span></div></div>'+
-              '<div class="lf-act"><span class="lf-price">'+shownPrice+'</span><a class="btn-wa-gold" target="_blank" rel="noopener" href="'+wa(bookMsg)+'">Book on WA</a></div>'+
+              '<div class="lf-act"><span class="lf-price">'+escHtml(shownPrice)+'</span><a class="btn-wa-gold" target="_blank" rel="noopener noreferrer" href="'+escHtml(wa(bookMsg))+'">Book on WA</a></div>'+
             '</div>'
           );
         }).join("");
@@ -1296,7 +1326,7 @@ var DUMMY_TICKETS = [
       })
       .catch(function(){
         btn.disabled = false; btn.textContent = "Search";
-        box.innerHTML = '<div class="lf-top"><h3>Instant Fare Quote on WhatsApp</h3></div><p class="note" style="margin-bottom:12px">Click below to receive live flight timings and our lowest fare on WhatsApp.</p><a class="btn-wa-gold" target="_blank" rel="noopener" href="'+wa(baseMsg)+'">Continue on WhatsApp</a>';
+        box.innerHTML = '<div class="lf-top"><h3>Instant Fare Quote on WhatsApp</h3></div><p class="note" style="margin-bottom:12px">Click below to receive live flight timings and our lowest fare on WhatsApp.</p><a class="btn-wa-gold" target="_blank" rel="noopener noreferrer" href="'+escHtml(wa(baseMsg))+'">Continue on WhatsApp</a>';
       });
   };
 
@@ -1306,15 +1336,15 @@ var DUMMY_TICKETS = [
     var flagUrl = "https://flagcdn.com/w80/" + v.code + ".png";
     return (
       '<div class="pvisa-card-lux" data-vidx="'+idx+'">'+
-        '<div class="pvisa-bg-lux" style="background-image:url(\''+v.img+'\')"></div>'+
+        '<div class="pvisa-bg-lux" style="background-image:url(\''+escHtml(v.img)+'\')"></div>'+
         '<div class="pvisa-shade-lux"></div>'+
         '<div class="pvisa-body-lux">'+
-          '<div class="pvisa-flag-lux"><img src="'+flagUrl+'" alt="'+v.country+'"></div>'+
-          '<div class="pvisa-title-lux">'+v.country+'</div>'+
+          '<div class="pvisa-flag-lux"><img src="'+escHtml(flagUrl)+'" alt="'+escHtml(v.country)+'"></div>'+
+          '<div class="pvisa-title-lux">'+escHtml(v.country)+'</div>'+
           '<div class="pvisa-specs-lux">'+
-            '<div class="pvisa-col-lux"><span>TYPE</span><strong>'+v.type+'</strong></div>'+
-            '<div class="pvisa-col-lux"><span>VALID</span><strong>'+v.valid+'</strong></div>'+
-            '<div class="pvisa-col-lux fee"><span>FEES</span><strong>'+fee+'</strong></div>'+
+            '<div class="pvisa-col-lux"><span>TYPE</span><strong>'+escHtml(v.type)+'</strong></div>'+
+            '<div class="pvisa-col-lux"><span>VALID</span><strong>'+escHtml(v.valid)+'</strong></div>'+
+            '<div class="pvisa-col-lux fee"><span>FEES</span><strong>'+escHtml(fee)+'</strong></div>'+
           '</div>'+
           '<button type="button" class="btn-gold-outline" style="width:100%;padding:9px 0">APPLY NOW</button>'+
         '</div>'+
@@ -1324,23 +1354,24 @@ var DUMMY_TICKETS = [
 
   function openVisaModal(idx){
     var v = VISA[idx];
+    if(!v) return;
     var total = v.base > 0 ? inr(v.base + CONFIG.visaMarkup) : "Ask on WhatsApp";
     var mText = "Hello V-ASCENT TRAVEL, I want to apply for "+v.country+" "+v.type+" (Validity: "+v.valid+(v.base>0?", Fee shown: "+total:"")+"). Please share the rules and process.";
     var flagUrl = "https://flagcdn.com/w80/" + v.code + ".png";
-    $("mTitle").innerHTML = '<img src="'+flagUrl+'" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:8px"> ' + v.country + " Visa";
+    $("mTitle").innerHTML = '<img src="'+escHtml(flagUrl)+'" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:8px"> ' + escHtml(v.country) + " Visa";
     $("mBody").innerHTML =
-      '<div class="m-guarantee"><div><strong>⚡ Fast Track Visa Processing</strong><div style="font-size:0.78rem;color:#CBD5E1">Estimated timeline: '+v.proc+'</div></div><span class="emig-tag">'+v.type+'</span></div>'+
+      '<div class="m-guarantee"><div><strong>⚡ Fast Track Visa Processing</strong><div style="font-size:0.78rem;color:#CBD5E1">Estimated timeline: '+escHtml(v.proc)+'</div></div><span class="emig-tag">'+escHtml(v.type)+'</span></div>'+
       '<div class="m-grid">'+
-        '<div class="m-stat"><span>Visa Type</span><b>'+v.type+'</b></div>'+
-        '<div class="m-stat"><span>Validity</span><b>'+v.valid+'</b></div>'+
-        '<div class="m-stat"><span>Length of Stay</span><b>'+v.stay+'</b></div>'+
-        '<div class="m-stat"><span>Entry</span><b>'+v.entry+'</b></div>'+
+        '<div class="m-stat"><span>Visa Type</span><b>'+escHtml(v.type)+'</b></div>'+
+        '<div class="m-stat"><span>Validity</span><b>'+escHtml(v.valid)+'</b></div>'+
+        '<div class="m-stat"><span>Length of Stay</span><b>'+escHtml(v.stay)+'</b></div>'+
+        '<div class="m-stat"><span>Entry</span><b>'+escHtml(v.entry)+'</b></div>'+
       '</div>'+
       '<div style="font-family:var(--font-head);font-size:0.92rem;color:var(--gold-light);margin-bottom:8px">Required Documents</div>'+
-      '<ul class="m-docs">'+v.docs.map(function(x){return '<li>✓ '+x+'</li>'}).join("")+'</ul>'+
+      '<ul class="m-docs">'+v.docs.map(function(x){return '<li>✓ '+escHtml(x)+'</li>'}).join("")+'</ul>'+
       '<div class="m-price-box">'+
-        '<div><span style="font-size:0.74rem;color:var(--text-mute);display:block">Total Visa Fee (All-inclusive)</span><div class="m-price-val">'+total+'</div></div>'+
-        '<a class="btn-wa-gold" target="_blank" rel="noopener" href="'+wa(mText)+'">Apply on WhatsApp</a>'+
+        '<div><span style="font-size:0.74rem;color:var(--text-mute);display:block">Total Visa Fee (All-inclusive)</span><div class="m-price-val">'+escHtml(total)+'</div></div>'+
+        '<a class="btn-wa-gold" target="_blank" rel="noopener noreferrer" href="'+escHtml(wa(mText))+'">Apply on WhatsApp</a>'+
       '</div>';
     $("visaModalBg").hidden = false;
   }
@@ -1349,7 +1380,7 @@ var DUMMY_TICKETS = [
 
   var curFilter = "all";
   function renderHeroVisas(){
-    var q = ($("visaSearch").value||"").toLowerCase().trim();
+    var q = cleanText($("visaSearch").value, 80).toLowerCase();
     var html = "";
     VISA.forEach(function(v, idx){
       if(q && v.country.toLowerCase().indexOf(q) === -1 && v.type.toLowerCase().indexOf(q) === -1) return;
@@ -1385,14 +1416,14 @@ var DUMMY_TICKETS = [
     return (
       '<div class="lux-card">'+
         '<div class="lux-logo-circle">'+
-          (airLogo ? '<img src="'+airLogo+'" alt="'+r.airline+'">' : '<span style="font-size:0.8rem">✈</span>')+
+          (airLogo ? '<img src="'+escHtml(airLogo)+'" alt="'+escHtml(r.airline)+'">' : '<span style="font-size:0.8rem">✈</span>')+
         '</div>'+
         '<div class="lux-tagline">FLIGHT</div>'+
-        '<div class="lux-route">'+r.fromCity+' <span style="color:var(--gold-light)">✈</span> '+r.toCity+'<br><span style="font-size:0.82rem;color:var(--text-mute)">('+r.fromCode+') - ('+r.toCode+')</span></div>'+
-        '<div class="lux-dates">'+r.dates+'</div>'+
-        '<div class="lux-class">CLASS: '+r.classType+'</div>'+
+        '<div class="lux-route">'+escHtml(r.fromCity)+' <span style="color:var(--gold-light)">✈</span> '+escHtml(r.toCity)+'<br><span style="font-size:0.82rem;color:var(--text-mute)">('+escHtml(r.fromCode)+') - ('+escHtml(r.toCode)+')</span></div>'+
+        '<div class="lux-dates">'+escHtml(r.dates)+'</div>'+
+        '<div class="lux-class">CLASS: '+escHtml(r.classType)+'</div>'+
         '<div class="lux-price">'+inr(r.price)+'</div>'+
-        '<button type="button" class="btn-gold-outline" data-wamsg="'+m.replace(/"/g,'&quot;')+'">BOOK NOW</button>'+
+        '<button type="button" class="btn-gold-outline" data-wamsg="'+escHtml(m)+'">BOOK NOW</button>'+
       '</div>'
     );
   }).join("");
@@ -1400,10 +1431,10 @@ var DUMMY_TICKETS = [
   /* Secondary Rate Table */
   $("fareBody").innerHTML = FARES.map(function(r){
     var m = "Hello V-ASCENT TRAVEL, I want to book "+r.fromCity+" to "+r.toCity+" (fare shown "+inr(r.price)+").";
-    return "<tr><td>"+r.fromCity+" ("+r.fromCode+") → "+r.toCity+" ("+r.toCode+")</td><td>"+r.type+'</td><td class="price">'+inr(r.price)+'</td><td><button type="button" class="btn-gold-outline" style="padding:6px 16px;font-size:0.75rem" data-wamsg="'+m.replace(/"/g,'&quot;')+'">Book on WA</button></td></tr>';
+    return "<tr><td>"+escHtml(r.fromCity)+" ("+escHtml(r.fromCode)+") → "+escHtml(r.toCity)+" ("+escHtml(r.toCode)+")</td><td>"+escHtml(r.type)+'</td><td class="price">'+inr(r.price)+'</td><td><button type="button" class="btn-gold-outline" style="padding:6px 16px;font-size:0.75rem" data-wamsg="'+escHtml(m)+'">Book on WA</button></td></tr>';
   }).join("");
 
-  $("fab").onclick = function(e){ e.preventDefault(); window.open(wa("Hello V-ASCENT TRAVEL, I have a query."), "_blank", "noopener"); };
+  $("fab").onclick = function(e){ e.preventDefault(); safeOpenUrl(wa("Hello V-ASCENT TRAVEL, I have a query.")); };
   $("yr").textContent = new Date().getFullYear();
 
   /* Hero Auto Slider */
