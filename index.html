@@ -1278,6 +1278,61 @@ var DUMMY_TICKETS = [
       $("heroTag").textContent = SLIDES[i].tag;
     }
   }
+  var AIRLINE_DOMAINS = {
+    "Air India": "airindia.com",
+    "IndiGo": "goindigo.in",
+    "Air India Express": "airindiaexpress.com",
+    "SpiceJet": "spicejet.com",
+    "Oman Air": "omanair.com",
+    "SalamAir": "salamair.com",
+    "Emirates": "emirates.com",
+    "Etihad Airways": "etihad.com",
+    "flydubai": "flydubai.com",
+    "Air Arabia": "airarabia.com",
+    "Akasa Air": "akasaair.com"
+  };
+
+  function getAirlineLogoUrl(airlineName) {
+    var clean = (airlineName || "").toLowerCase();
+    var matchedKey = Object.keys(AIRLINE_DOMAINS).find(function(key) {
+      return clean.indexOf(key.toLowerCase()) > -1;
+    });
+    if (!matchedKey) return "";
+    return "https://www.google.com/s2/favicons?domain=" + AIRLINE_DOMAINS[matchedKey] + "&sz=128";
+  }
+
+  function applyAirlineLogosToPage() {
+    document.querySelectorAll(".otb-air").forEach(function(el) {
+      var name = el.textContent.trim();
+      var url = getAirlineLogoUrl(name);
+      if (!url || el.querySelector("img.auto-air-logo")) return;
+      var img = document.createElement("img");
+      img.src = url;
+      img.alt = name;
+      img.className = "auto-air-logo";
+      img.style.cssText = "width:22px;height:22px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;margin-right:8px;vertical-align:middle;";
+      img.onerror = function() { this.style.display = "none"; };
+      el.prepend(img);
+    });
+
+    document.querySelectorAll(".lf-air").forEach(function(box) {
+      var titleEl = box.querySelector("b");
+      if (!titleEl) return;
+      var url = getAirlineLogoUrl(titleEl.textContent.trim());
+      if (!url) return;
+      var existingImg = box.querySelector("img");
+      if (existingImg) {
+        existingImg.src = url;
+        existingImg.style.borderRadius = "50%";
+      }
+    });
+  }
+
+  applyAirlineLogosToPage();
+  var liveResBox = document.getElementById("liveResults");
+  if (liveResBox && window.MutationObserver) {
+    new MutationObserver(applyAirlineLogosToPage).observe(liveResBox, { childList: true, subtree: true });
+  }
   function restart(){clearInterval(timer); timer = setInterval(function(){show((cur+1)%SLIDES.length)},5000);}
   ["qDate", "qRet", "eDate"].forEach(function(id){
     var inp = $(id);
