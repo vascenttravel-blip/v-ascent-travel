@@ -1278,34 +1278,33 @@ var DUMMY_TICKETS = [
       $("heroTag").textContent = SLIDES[i].tag;
     }
   }
-  var COUNTRY_BEST_PLACES = {
-    "united arab emirates": "Dubai Burj Khalifa Marina skyline architecture",
-    "uae": "Dubai Burj Khalifa Marina skyline architecture",
-    "dubai": "Dubai Burj Khalifa Marina skyline architecture",
-    "abu dhabi": "Abu Dhabi Sheikh Zayed Grand Mosque architecture",
-    "oman": "Muscat Oman mountains turquoise coast architecture",
-    "saudi arabia": "Riyadh Saudi Arabia modern skyline architecture",
-    "k.s.a.": "Riyadh Saudi Arabia modern skyline architecture",
-    "qatar": "Doha Qatar waterfront skyline architecture",
-    "bahrain": "Bahrain Bay skyline architecture sunset",
-    "kuwait": "Kuwait Towers modern skyline architecture",
-    "thailand": "Thailand tropical limestone islands turquoise sea",
-    "singapore": "Singapore Marina Bay skyline gardens",
-    "malaysia": "Kuala Lumpur Petronas Twin Towers skyline",
-    "vietnam": "Ha Long Bay Vietnam emerald islands",
-    "indonesia": "Bali Indonesia lush rice terraces tropical landscape",
-    "bali": "Bali Indonesia lush rice terraces tropical landscape",
-    "sri lanka": "Sri Lanka misty tea hills tropical coast",
-    "cambodia": "Cambodia ancient stone temple towers jungle"
+var COUNTRY_BEST_IMAGES = {
+    "united arab emirates": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
+    "uae": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
+    "dubai": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
+    "abu dhabi": "https://images.unsplash.com/photo-1546412414-e1885259563a?auto=format&fit=crop&w=900&q=80",
+    "oman": "https://images.unsplash.com/photo-1580834341580-82bd5e329a56?auto=format&fit=crop&w=900&q=80",
+    "saudi arabia": "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=900&q=80",
+    "k.s.a.": "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=900&q=80",
+    "qatar": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=900&q=80",
+    "bahrain": "https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=900&q=80",
+    "kuwait": "https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=900&q=80",
+    "thailand": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
+    "singapore": "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80",
+    "malaysia": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80",
+    "vietnam": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80",
+    "indonesia": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80",
+    "bali": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80",
+    "sri lanka": "https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=900&q=80",
+    "cambodia": "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=900&q=80"
   };
 
-  function getCountryPlaceImageUrl(countryName) {
+  function getCountryBestPlaceUrl(countryName) {
     var clean = (countryName || "").toLowerCase().trim();
-    var matchedKey = Object.keys(COUNTRY_BEST_PLACES).find(function(key) {
+    var matchedKey = Object.keys(COUNTRY_BEST_IMAGES).find(function(key) {
       return clean.indexOf(key) > -1;
     });
-    var query = matchedKey ? COUNTRY_BEST_PLACES[matchedKey] : (countryName + " famous travel landmark");
-    return "https://source.unsplash.com/800x600/?" + encodeURIComponent(query);
+    return matchedKey ? COUNTRY_BEST_IMAGES[matchedKey] : "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80";
   }
 
   function applyVisaBestPlaceImages() {
@@ -1313,28 +1312,28 @@ var DUMMY_TICKETS = [
       var nameEl = card.querySelector(".pvisa-name, h3, h4, .dest-name");
       if (!nameEl) return;
       var placeName = nameEl.textContent.trim();
-      var imgUrl = getCountryPlaceImageUrl(placeName);
+      var imgUrl = getCountryBestPlaceUrl(placeName);
       var imgEl = card.querySelector("img.pvisa-img, img.visa-img, img");
 
       if (imgEl) {
-        if (!imgEl.dataset.autoPlaceApplied) {
-          imgEl.dataset.autoPlaceApplied = "1";
-          imgEl.src = imgUrl;
-          imgEl.alt = placeName;
-          imgEl.loading = "lazy";
-          imgEl.onerror = function() {
-            this.src = "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80";
-          };
-        }
+        imgEl.src = imgUrl;
+        imgEl.alt = placeName;
+        imgEl.loading = "eager";
+        imgEl.style.objectFit = "cover";
+        imgEl.onerror = function() {
+          this.onerror = null;
+          this.src = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80";
+        };
       } else if (!card.querySelector(".auto-visa-place-img")) {
         var newImg = document.createElement("img");
         newImg.src = imgUrl;
         newImg.alt = placeName;
         newImg.className = "auto-visa-place-img";
-        newImg.loading = "lazy";
+        newImg.loading = "eager";
         newImg.style.cssText = "width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;display:block;";
         newImg.onerror = function() {
-          this.src = "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80";
+          this.onerror = null;
+          this.src = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80";
         };
         card.prepend(newImg);
       }
@@ -1342,26 +1341,6 @@ var DUMMY_TICKETS = [
   }
 
   applyVisaBestPlaceImages();
-  var COUNTRY_ISO_CODES = {
-    "united arab emirates": "ae",
-    "uae": "ae",
-    "dubai": "ae",
-    "abu dhabi": "ae",
-    "oman": "om",
-    "saudi arabia": "sa",
-    "k.s.a.": "sa",
-    "qatar": "qa",
-    "bahrain": "bh",
-    "kuwait": "kw",
-    "thailand": "th",
-    "singapore": "sg",
-    "malaysia": "my",
-    "vietnam": "vn",
-    "indonesia": "id",
-    "bali": "id",
-    "sri lanka": "lk",
-    "cambodia": "kh"
-  };
 
   function getCountryFlagUrl(countryName) {
     var clean = (countryName || "").toLowerCase().trim();
