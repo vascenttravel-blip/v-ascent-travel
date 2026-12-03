@@ -1278,7 +1278,65 @@ var DUMMY_TICKETS = [
       $("heroTag").textContent = SLIDES[i].tag;
     }
   }
-var COUNTRY_BEST_IMAGES = {
+var COUNTRY_ISO_CODES = {
+    "united arab emirates": "ae",
+    "uae": "ae",
+    "dubai": "ae",
+    "abu dhabi": "ae",
+    "oman": "om",
+    "saudi arabia": "sa",
+    "k.s.a.": "sa",
+    "qatar": "qa",
+    "bahrain": "bh",
+    "kuwait": "kw",
+    "thailand": "th",
+    "singapore": "sg",
+    "malaysia": "my",
+    "vietnam": "vn",
+    "indonesia": "id",
+    "bali": "id",
+    "sri lanka": "lk",
+    "cambodia": "kh"
+  };
+
+  function getCountryFlagUrl(countryName) {
+    var clean = (countryName || "").toLowerCase().trim();
+    var matchedKey = Object.keys(COUNTRY_ISO_CODES).find(function(key) {
+      return clean.indexOf(key) > -1;
+    });
+    if (!matchedKey) return "";
+    return "https://flagcdn.com/w80/" + COUNTRY_ISO_CODES[matchedKey] + ".png";
+  }
+
+  function applyCountryLogosToPage() {
+    document.querySelectorAll(".pvisa-flag, .otb-flag, .emig-card h3").forEach(function(el) {
+      var targetText = el.classList.contains("pvisa-flag")
+        ? (el.parentElement && el.parentElement.querySelector(".pvisa-name") ? el.parentElement.querySelector(".pvisa-name").textContent : "")
+        : el.classList.contains("otb-flag")
+        ? (el.parentElement && el.parentElement.querySelector("h3") ? el.parentElement.querySelector("h3").textContent : "")
+        : el.textContent;
+
+      var url = getCountryFlagUrl(targetText);
+      if (!url || el.querySelector("img.auto-cnt-logo")) return;
+
+      var img = document.createElement("img");
+      img.src = url;
+      img.alt = targetText.trim();
+      img.className = "auto-cnt-logo";
+      img.style.cssText = "width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;";
+      img.onerror = function() { this.style.display = "none"; };
+
+      if (el.classList.contains("pvisa-flag") || el.classList.contains("otb-flag")) {
+        el.textContent = "";
+        el.appendChild(img);
+      } else {
+        img.style.cssText = "width:24px;height:24px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;display:inline-block;";
+        el.prepend(img);
+      }
+    });
+  }
+
+  var COUNTRY_BEST_IMAGES = {
     "united arab emirates": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
     "uae": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
     "dubai": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
@@ -1340,101 +1398,8 @@ var COUNTRY_BEST_IMAGES = {
     });
   }
 
-  applyVisaBestPlaceImages();
-
-  function getCountryFlagUrl(countryName) {
-    var clean = (countryName || "").toLowerCase().trim();
-    var matchedKey = Object.keys(COUNTRY_ISO_CODES).find(function(key) {
-      return clean.indexOf(key) > -1;
-    });
-    if (!matchedKey) return "";
-    return "https://flagcdn.com/w80/" + COUNTRY_ISO_CODES[matchedKey] + ".png";
-  }
-
-  function applyCountryLogosToPage() {
-    document.querySelectorAll(".pvisa-flag, .otb-flag, .emig-card h3").forEach(function(el) {
-      var targetText = el.classList.contains("pvisa-flag")
-        ? (el.parentElement ? el.parentElement.querySelector(".pvisa-name").textContent : "")
-        : el.classList.contains("otb-flag")
-        ? (el.parentElement ? el.parentElement.querySelector("h3").textContent : "")
-        : el.textContent;
-
-      var url = getCountryFlagUrl(targetText);
-      if (!url || el.querySelector("img.auto-cnt-logo")) return;
-
-      var img = document.createElement("img");
-      img.src = url;
-      img.alt = targetText.trim();
-      img.className = "auto-cnt-logo";
-      img.style.cssText = "width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;";
-      img.onerror = function() { this.style.display = "none"; };
-
-      if (el.classList.contains("pvisa-flag") || el.classList.contains("otb-flag")) {
-        el.textContent = "";
-        el.appendChild(img);
-      } else {
-        img.style.cssText = "width:24px;height:24px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;display:inline-block;";
-        el.prepend(img);
-      }
-    });
-  }
-
   applyCountryLogosToPage();
-  var AIRLINE_DOMAINS = {
-    "Air India": "airindia.com",
-    "IndiGo": "goindigo.in",
-    "Air India Express": "airindiaexpress.com",
-    "SpiceJet": "spicejet.com",
-    "Oman Air": "omanair.com",
-    "SalamAir": "salamair.com",
-    "Emirates": "emirates.com",
-    "Etihad Airways": "etihad.com",
-    "flydubai": "flydubai.com",
-    "Air Arabia": "airarabia.com",
-    "Akasa Air": "akasaair.com"
-  };
-
-  function getAirlineLogoUrl(airlineName) {
-    var clean = (airlineName || "").toLowerCase();
-    var matchedKey = Object.keys(AIRLINE_DOMAINS).find(function(key) {
-      return clean.indexOf(key.toLowerCase()) > -1;
-    });
-    if (!matchedKey) return "";
-    return "https://www.google.com/s2/favicons?domain=" + AIRLINE_DOMAINS[matchedKey] + "&sz=128";
-  }
-
-  function applyAirlineLogosToPage() {
-    document.querySelectorAll(".otb-air").forEach(function(el) {
-      var name = el.textContent.trim();
-      var url = getAirlineLogoUrl(name);
-      if (!url || el.querySelector("img.auto-air-logo")) return;
-      var img = document.createElement("img");
-      img.src = url;
-      img.alt = name;
-      img.className = "auto-air-logo";
-      img.style.cssText = "width:22px;height:22px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;margin-right:8px;vertical-align:middle;";
-      img.onerror = function() { this.style.display = "none"; };
-      el.prepend(img);
-    });
-
-    document.querySelectorAll(".lf-air").forEach(function(box) {
-      var titleEl = box.querySelector("b");
-      if (!titleEl) return;
-      var url = getAirlineLogoUrl(titleEl.textContent.trim());
-      if (!url) return;
-      var existingImg = box.querySelector("img");
-      if (existingImg) {
-        existingImg.src = url;
-        existingImg.style.borderRadius = "50%";
-      }
-    });
-  }
-
-  applyAirlineLogosToPage();
-  var liveResBox = document.getElementById("liveResults");
-  if (liveResBox && window.MutationObserver) {
-    new MutationObserver(applyAirlineLogosToPage).observe(liveResBox, { childList: true, subtree: true });
-  }
+  applyVisaBestPlaceImages();
   function restart(){clearInterval(timer); timer = setInterval(function(){show((cur+1)%SLIDES.length)},5000);}
   ["qDate", "qRet", "eDate"].forEach(function(id){
     var inp = $(id);
