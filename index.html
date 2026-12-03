@@ -1299,43 +1299,6 @@ var COUNTRY_ISO_CODES = {
     "cambodia": "kh"
   };
 
-  function getCountryFlagUrl(countryName) {
-    var clean = (countryName || "").toLowerCase().trim();
-    var matchedKey = Object.keys(COUNTRY_ISO_CODES).find(function(key) {
-      return clean.indexOf(key) > -1;
-    });
-    if (!matchedKey) return "";
-    return "https://flagcdn.com/w80/" + COUNTRY_ISO_CODES[matchedKey] + ".png";
-  }
-
-  function applyCountryLogosToPage() {
-    document.querySelectorAll(".pvisa-flag, .otb-flag, .emig-card h3").forEach(function(el) {
-      var targetText = el.classList.contains("pvisa-flag")
-        ? (el.parentElement && el.parentElement.querySelector(".pvisa-name") ? el.parentElement.querySelector(".pvisa-name").textContent : "")
-        : el.classList.contains("otb-flag")
-        ? (el.parentElement && el.parentElement.querySelector("h3") ? el.parentElement.querySelector("h3").textContent : "")
-        : el.textContent;
-
-      var url = getCountryFlagUrl(targetText);
-      if (!url || el.querySelector("img.auto-cnt-logo")) return;
-
-      var img = document.createElement("img");
-      img.src = url;
-      img.alt = targetText.trim();
-      img.className = "auto-cnt-logo";
-      img.style.cssText = "width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;";
-      img.onerror = function() { this.style.display = "none"; };
-
-      if (el.classList.contains("pvisa-flag") || el.classList.contains("otb-flag")) {
-        el.textContent = "";
-        el.appendChild(img);
-      } else {
-        img.style.cssText = "width:24px;height:24px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;display:inline-block;";
-        el.prepend(img);
-      }
-    });
-  }
-
   var COUNTRY_BEST_IMAGES = {
     "united arab emirates": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
     "uae": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
@@ -1357,49 +1320,66 @@ var COUNTRY_ISO_CODES = {
     "cambodia": "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=900&q=80"
   };
 
-  function getCountryBestPlaceUrl(countryName) {
-    var clean = (countryName || "").toLowerCase().trim();
-    var matchedKey = Object.keys(COUNTRY_BEST_IMAGES).find(function(key) {
+  function matchCountryKey(text, mapObj) {
+    var clean = (text || "").toLowerCase().trim();
+    return Object.keys(mapObj).find(function(key) {
       return clean.indexOf(key) > -1;
-    });
-    return matchedKey ? COUNTRY_BEST_IMAGES[matchedKey] : "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80";
+    }) || "";
   }
 
-  function applyVisaBestPlaceImages() {
+  function applyCountryLogosToPage() {
+    document.querySelectorAll(".pvisa-flag, .otb-flag, .emig-card h3").forEach(function(el) {
+      var targetText = el.classList.contains("pvisa-flag")
+        ? (el.parentElement && el.parentElement.querySelector(".pvisa-name") ? el.parentElement.querySelector(".pvisa-name").textContent : "")
+        : el.classList.contains("otb-flag")
+        ? (el.parentElement && el.parentElement.querySelector("h3") ? el.parentElement.querySelector("h3").textContent : "")
+        : el.textContent;
+
+      var key = matchCountryKey(targetText, COUNTRY_ISO_CODES);
+      if (!key) return;
+      var flagUrl = "https://flagcdn.com/w80/" + COUNTRY_ISO_CODES[key] + ".png";
+
+      if (el.classList.contains("pvisa-flag") || el.classList.contains("otb-flag")) {
+        el.innerHTML = '<img src="' + flagUrl + '" alt="' + targetText.trim() + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;" onerror="this.style.display=\'none\';">';
+      } else if (!el.querySelector("img.auto-cnt-logo")) {
+        var img = document.createElement("img");
+        img.src = flagUrl;
+        img.alt = targetText.trim();
+        img.className = "auto-cnt-logo";
+        img.style.cssText = "width:24px;height:24px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;display:inline-block;";
+        img.onerror = function() { this.style.display = "none"; };
+        el.prepend(img);
+      }
+    });
+  }
+
+  function applyVisaDestinationBackgrounds() {
+    var fallbackImg = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80";
+
     document.querySelectorAll(".pvisa-card, .visa-card, .dest-card").forEach(function(card) {
       var nameEl = card.querySelector(".pvisa-name, h3, h4, .dest-name");
       if (!nameEl) return;
       var placeName = nameEl.textContent.trim();
-      var imgUrl = getCountryBestPlaceUrl(placeName);
-      var imgEl = card.querySelector("img.pvisa-img, img.visa-img, img");
+      var key = matchCountryKey(placeName, COUNTRY_BEST_IMAGES);
+      var destUrl = key ? COUNTRY_BEST_IMAGES[key] : fallbackImg;
 
-      if (imgEl) {
-        imgEl.src = imgUrl;
-        imgEl.alt = placeName;
-        imgEl.loading = "eager";
-        imgEl.style.objectFit = "cover";
-        imgEl.onerror = function() {
-          this.onerror = null;
-          this.src = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80";
-        };
-      } else if (!card.querySelector(".auto-visa-place-img")) {
-        var newImg = document.createElement("img");
-        newImg.src = imgUrl;
-        newImg.alt = placeName;
-        newImg.className = "auto-visa-place-img";
-        newImg.loading = "eager";
-        newImg.style.cssText = "width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;display:block;";
-        newImg.onerror = function() {
-          this.onerror = null;
-          this.src = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80";
-        };
-        card.prepend(newImg);
+      var bgArea = card.querySelector(".pvisa-bg, .visa-bg, .dest-bg, .card-bg, .visa-banner, .dest-banner");
+      if (bgArea) {
+        bgArea.style.backgroundImage = "url('" + destUrl + "')";
+        bgArea.style.backgroundSize = "cover";
+        bgArea.style.backgroundPosition = "center";
+        bgArea.style.backgroundRepeat = "no-repeat";
+      } else {
+        card.style.backgroundImage = "linear-gradient(rgba(10,14,23,0.55), rgba(10,14,23,0.78)), url('" + destUrl + "')";
+        card.style.backgroundSize = "cover";
+        card.style.backgroundPosition = "center";
+        card.style.backgroundRepeat = "no-repeat";
       }
     });
   }
 
   applyCountryLogosToPage();
-  applyVisaBestPlaceImages();
+  applyVisaDestinationBackgrounds();
   function restart(){clearInterval(timer); timer = setInterval(function(){show((cur+1)%SLIDES.length)},5000);}
   ["qDate", "qRet", "eDate"].forEach(function(id){
     var inp = $(id);
