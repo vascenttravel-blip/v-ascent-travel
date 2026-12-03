@@ -1278,6 +1278,70 @@ var DUMMY_TICKETS = [
       $("heroTag").textContent = SLIDES[i].tag;
     }
   }
+  var COUNTRY_BEST_PLACES = {
+    "united arab emirates": "Dubai Burj Khalifa Marina skyline architecture",
+    "uae": "Dubai Burj Khalifa Marina skyline architecture",
+    "dubai": "Dubai Burj Khalifa Marina skyline architecture",
+    "abu dhabi": "Abu Dhabi Sheikh Zayed Grand Mosque architecture",
+    "oman": "Muscat Oman mountains turquoise coast architecture",
+    "saudi arabia": "Riyadh Saudi Arabia modern skyline architecture",
+    "k.s.a.": "Riyadh Saudi Arabia modern skyline architecture",
+    "qatar": "Doha Qatar waterfront skyline architecture",
+    "bahrain": "Bahrain Bay skyline architecture sunset",
+    "kuwait": "Kuwait Towers modern skyline architecture",
+    "thailand": "Thailand tropical limestone islands turquoise sea",
+    "singapore": "Singapore Marina Bay skyline gardens",
+    "malaysia": "Kuala Lumpur Petronas Twin Towers skyline",
+    "vietnam": "Ha Long Bay Vietnam emerald islands",
+    "indonesia": "Bali Indonesia lush rice terraces tropical landscape",
+    "bali": "Bali Indonesia lush rice terraces tropical landscape",
+    "sri lanka": "Sri Lanka misty tea hills tropical coast",
+    "cambodia": "Cambodia ancient stone temple towers jungle"
+  };
+
+  function getCountryPlaceImageUrl(countryName) {
+    var clean = (countryName || "").toLowerCase().trim();
+    var matchedKey = Object.keys(COUNTRY_BEST_PLACES).find(function(key) {
+      return clean.indexOf(key) > -1;
+    });
+    var query = matchedKey ? COUNTRY_BEST_PLACES[matchedKey] : (countryName + " famous travel landmark");
+    return "https://source.unsplash.com/800x600/?" + encodeURIComponent(query);
+  }
+
+  function applyVisaBestPlaceImages() {
+    document.querySelectorAll(".pvisa-card, .visa-card, .dest-card").forEach(function(card) {
+      var nameEl = card.querySelector(".pvisa-name, h3, h4, .dest-name");
+      if (!nameEl) return;
+      var placeName = nameEl.textContent.trim();
+      var imgUrl = getCountryPlaceImageUrl(placeName);
+      var imgEl = card.querySelector("img.pvisa-img, img.visa-img, img");
+
+      if (imgEl) {
+        if (!imgEl.dataset.autoPlaceApplied) {
+          imgEl.dataset.autoPlaceApplied = "1";
+          imgEl.src = imgUrl;
+          imgEl.alt = placeName;
+          imgEl.loading = "lazy";
+          imgEl.onerror = function() {
+            this.src = "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80";
+          };
+        }
+      } else if (!card.querySelector(".auto-visa-place-img")) {
+        var newImg = document.createElement("img");
+        newImg.src = imgUrl;
+        newImg.alt = placeName;
+        newImg.className = "auto-visa-place-img";
+        newImg.loading = "lazy";
+        newImg.style.cssText = "width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;display:block;";
+        newImg.onerror = function() {
+          this.src = "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80";
+        };
+        card.prepend(newImg);
+      }
+    });
+  }
+
+  applyVisaBestPlaceImages();
   var COUNTRY_ISO_CODES = {
     "united arab emirates": "ae",
     "uae": "ae",
