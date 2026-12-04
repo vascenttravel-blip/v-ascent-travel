@@ -809,12 +809,12 @@ var SLIDES = [
 
 var FARES = [
   {airline:"Etihad Airways", fromCity:"MUMBAI", fromCode:"BOM", toCity:"ABU DHABI", toCode:"AUH", dates:"10 DEC → 20 DEC", classType:"ECONOMY", price:24999, type:"International"},
-  {airline:"IndiGo", fromCity:"LUCKNOW", fromCode:"LKO", toCity:"DUBAI", toCode:"DXB", dates:"15 DEC → 22 DEC", classType:"ECONOMY", price:25699, type:"International"},
-  {airline:"Air India Express", fromCity:"GORAKHPUR", fromCode:"GOP", toCity:"SHARJAH", toCode:"SHJ", dates:"18 DEC → 25 DEC", classType:"ECONOMY", price:27199, type:"International"},
-  {airline:"SpiceJet", fromCity:"DELHI", fromCode:"DEL", toCity:"SHARJAH", toCode:"SHJ", dates:"20 DEC → 28 DEC", classType:"ECONOMY", price:27999, type:"International"},
+  {airline:"Air India Express", fromCity:"LUCKNOW", fromCode:"LKO", toCity:"DUBAI", toCode:"DXB", dates:"15 DEC → 22 DEC", classType:"ECONOMY", price:25699, type:"International"},
+  {airline:"Indigo", fromCity:"GORAKHPUR", fromCode:"GOP", toCity:"SHARJAH", toCode:"SHJ", dates:"18 DEC → 25 DEC", classType:"ECONOMY", price:27199, type:"International"},
+  {airline:"Emirates", fromCity:"DELHI", fromCode:"DEL", toCity:"SHARJAH", toCode:"SHJ", dates:"20 DEC → 28 DEC", classType:"ECONOMY", price:27999, type:"International"},
   {airline:"Air Arabia", fromCity:"SHARJAH", fromCode:"SHJ", toCity:"VARANASI", toCode:"VNS", dates:"Daily Flights", classType:"ECONOMY", price:27999, type:"International"},
   {airline:"flydubai", fromCity:"DUBAI", fromCode:"DXB", toCity:"LUCKNOW", toCode:"LKO", dates:"Daily Flights", classType:"ECONOMY", price:27999, type:"International"},
-  {airline:"Akasa Air", fromCity:"LUCKNOW", fromCode:"LKO", toCity:"RAS AL KHAIMAH", toCode:"RKT", dates:"Weekly", classType:"ECONOMY", price:24999, type:"International"}
+  {airline:"Air India Express", fromCity:"LUCKNOW", fromCode:"LKO", toCity:"RAS AL KHAIMAH", toCode:"RKT", dates:"Weekly", classType:"ECONOMY", price:24999, type:"International"}
 ];
 
 var VISA = [
@@ -1378,7 +1378,7 @@ var DUMMY_TICKETS = [
   });
 
   /* Today's Best Fares - Render Ultra Luxury Cards */
-  $("fareSub").textContent = "Updated on 04 DEC"+CONFIG.faresUpdated+". Visual deals + quick rate table.";
+  $("fareSub").textContent = "Updated on "+CONFIG.faresUpdated+". Visual deals + quick rate table.";
   $("luxuryFlightGrid").innerHTML = FARES.slice(0,4).map(function(r){
     var airLogo = getAirlineLogo(r.airline);
     var m = "Hello V-ASCENT TRAVEL, I want to book "+r.fromCity+" ("+r.fromCode+") to "+r.toCity+" ("+r.toCode+") on "+r.dates+" (Fare: "+inr(r.price)+"). Please confirm.";
