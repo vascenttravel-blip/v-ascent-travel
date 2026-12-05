@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: http: data: blob:; connect-src 'self' https://vascentflight.vascenttravel.workers.dev https://accounts.google.com https://www.googleapis.com; frame-src 'self' https://accounts.google.com; base-uri 'self'; form-action 'self' https://wa.me;">
 <title>V-ASCENT TRAVEL | Flights, Visa, Emigration, OTB &amp; Visa Stamping</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+if (window.top !== window.self) {
+  try {
+    window.top.location.replace(window.self.location.href);
+  } catch (e) {
+    window.top.location = window.self.location.href;
+  }
+}
+</script>
 <style>
 :root{
   --font-head:"Cinzel","Playfair Display",Georgia,serif;
@@ -776,7 +788,8 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
   </div>
 </div></section>
 </main>
-  <!-- ===== CORPORATE ABOUT SECTION (SERVING SINCE 2017) ===== -->
+
+<!-- ===== CORPORATE ABOUT SECTION (SERVING SINCE 2017) ===== -->
 <style>
 .corp-about-sec{
   padding:48px 0 60px;
@@ -907,7 +920,6 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
 <section class="corp-about-sec" id="about-us">
   <div class="wrap">
     <div class="corp-about-card open" id="aboutCard">
-      <!-- Clickable Header Bar (Link style toggle) -->
       <div class="about-toggle-head" id="aboutToggleBtn">
         <div class="about-toggle-left">
           <span class="about-tag-pill">WHO WE ARE • SERVING SINCE 2017</span>
@@ -916,7 +928,6 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
         <span class="about-chevron" id="aboutChevron">▾</span>
       </div>
 
-      <!-- Expandable Details -->
       <div class="about-expandable-content" id="aboutContent">
         <p class="about-lead-para">
           <strong>V-Ascent Travel</strong> is an MSME-registered, fast-growing travel and consultancy portal dedicated to making global travel simple, accessible, and budget-friendly for everyone. Serving valued travelers since 2017, we believe that great travel experiences shouldn't come with complicated booking processes or inflated prices.
@@ -1017,7 +1028,7 @@ var FARES = [
 ];
 
 var VISA = [
-  {country:"United Arab Emirates", code:"ae", region:"gulf", type:"E-VISA", valid:"60 DAYS", stay:"60 Days", entry:"Single Entry", days:7-10, proc:"7-10 Days", appoint:false, base:13675, img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80", docs:["Passport front & back scan (6+ months valid)","Passport-size white background photo","Confirmed return flight"]},
+  {country:"United Arab Emirates", code:"ae", region:"gulf", type:"E-VISA", valid:"60 DAYS", stay:"60 Days", entry:"Single Entry", days:10, proc:"7-10 Days", appoint:false, base:13675, img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80", docs:["Passport front & back scan (6+ months valid)","Passport-size white background photo","Confirmed return flight"]},
   {country:"Oman", code:"om", region:"gulf", type:"E-VISA", valid:"90 DAYS", stay:"30 Days", entry:"Single Entry", days:7, proc:"4–7 Days", appoint:false, base:3948, img:"https://img.goodfon.com/original/1920x1080/a/57/mechet-muscat-oman-nebo-gory-more-doma-zdaniia.jpg", docs:["Passport front & back scan","Passport-size digital photo","Hotel booking & return ticket"]},
   {country:"Saudi Arabia", code:"sa", region:"gulf", type:"E-VISA", valid:"1 YEAR", stay:"90 Days", entry:"Multiple Entry", days:7, proc:"6–7 Days", appoint:false, base:0, img:"https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=900&q=80", docs:["Valid Passport (6+ months)","Passport-size photo","Hotel & flight details"]},
   {country:"Qatar", code:"qa", region:"gulf", type:"E-VISA", valid:"30 DAYS", stay:"30 Days", entry:"Single Entry", days:7, proc:"7–9 Days", appoint:false, base:0, img:"https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=900&q=80", docs:["Passport copy (6+ months valid)","Photo","Hotel booking & return ticket"]},
@@ -1460,7 +1471,8 @@ var DUMMY_TICKETS = [
     if(trip==="Round trip" && !rt){alert("Please select a return date."); return;}
     if(rt && dt && rt<dt){alert("Return date cannot be before departure date."); return;}
 
-    var sf = document.querySelector("input[name=sf]:checked").value;
+    var sfEl = document.querySelector("input[name=sf]:checked");
+    var sf = sfEl ? cleanText(sfEl.value, 40) : "Regular";
     var prefs = [];
     if($("chkDirect").checked) prefs.push("Direct flights only");
     if($("chkNearbyFrom").checked) prefs.push("Include nearby airports");
