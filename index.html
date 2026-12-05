@@ -803,7 +803,7 @@ var CONFIG = {
   flightApiUrl: "https://vascentflight.vascenttravel.workers.dev",
   flightMarkup: 0,
   googleClientId: "619085805227-8imn1brr0367t7pprh0u99vooh96c288.apps.googleusercontent.com",
-  faresUpdated: "30 Nov 2026"
+  faresUpdated: "30 Dec 2026"
 };
 
 var SLIDES = [
@@ -813,18 +813,18 @@ var SLIDES = [
 ];
 
 var FARES = [
-  {airline:"Etihad Airways", fromCity:"VARANASI", fromCode:"VNS", toCity:"MUMBAI", toCode:"BOM", dates:"13 NOV → 20 NOV", classType:"ECONOMY", price:24999, type:"Domestic/Intl"},
-  {airline:"IndiGo", fromCity:"LUCKNOW", fromCode:"LKO", toCity:"DUBAI", toCode:"DXB", dates:"15 NOV → 22 NOV", classType:"ECONOMY", price:25699, type:"International"},
-  {airline:"Air India Express", fromCity:"GORAKHPUR", fromCode:"GOP", toCity:"SHARJAH", toCode:"SHJ", dates:"18 NOV → 25 NOV", classType:"ECONOMY", price:27199, type:"International"},
-  {airline:"SpiceJet", fromCity:"DELHI", fromCode:"DEL", toCity:"SHARJAH", toCode:"SHJ", dates:"20 NOV → 28 NOV", classType:"ECONOMY", price:27999, type:"International"},
+  {airline:"Emirates", fromCity:"DELHI", fromCode:"DEL", toCity:"DUBAI", toCode:"DXB", dates:"13 Dec → 20 Dec", classType:"ECONOMY", price:24999, type:"International"},
+  {airline:"IndiGo", fromCity:"LUCKNOW", fromCode:"LKO", toCity:"ABU DHABI", toCode:"AUH", dates:"15 Dec → 22 Dec", classType:"ECONOMY", price:25699, type:"International"},
+  {airline:"Air India Express", fromCity:"VARANASI", fromCode:"VNS", toCity:"SHARJAH", toCode:"SHJ", dates:"18 Dec → 25 Dec", classType:"ECONOMY", price:27199, type:"International"},
+  {airline:"Kuwait Airways", fromCity:"MUMBAI", fromCode:"BOM", toCity:"Kuwait", toCode:"KWI", dates:"20 Dec → 28 Dec", classType:"ECONOMY", price:27999, type:"International"},
   {airline:"Air Arabia", fromCity:"SHARJAH", fromCode:"SHJ", toCity:"VARANASI", toCode:"VNS", dates:"Daily Flights", classType:"ECONOMY", price:27999, type:"International"},
   {airline:"flydubai", fromCity:"DUBAI", fromCode:"DXB", toCity:"LUCKNOW", toCode:"LKO", dates:"Daily Flights", classType:"ECONOMY", price:27999, type:"International"},
   {airline:"Akasa Air", fromCity:"LUCKNOW", fromCode:"LKO", toCity:"RAS AL KHAIMAH", toCode:"RKT", dates:"Weekly", classType:"ECONOMY", price:24999, type:"International"}
 ];
 
 var VISA = [
-  {country:"United Arab Emirates", code:"ae", region:"gulf", type:"E-VISA", valid:"60 DAYS", stay:"30 Days", entry:"Single Entry", days:12, proc:"12 Days", appoint:false, base:8475, img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80", docs:["Passport front & back scan (6+ months valid)","Passport-size white background photo","Confirmed return flight"]},
-  {country:"Oman", code:"om", region:"gulf", type:"E-VISA", valid:"90 DAYS", stay:"30 Days", entry:"Single Entry", days:7, proc:"5–7 Days", appoint:false, base:3948, img:"https://images.unsplash.com/photo-1580834341580-82bd5e329a56?auto=format&fit=crop&w=900&q=80", docs:["Passport front & back scan","Passport-size digital photo","Hotel booking & return ticket"]},
+  {country:"United Arab Emirates", code:"ae", region:"gulf", type:"E-VISA", valid:"60 DAYS", stay:"60 Days", entry:"Single Entry", days:12, proc:"12 Days", appoint:false, base:8475, img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80", docs:["Passport front & back scan (6+ months valid)","Passport-size white background photo","Confirmed return flight"]},
+  {country:"Oman", code:"om", region:"gulf", type:"E-VISA", valid:"90 DAYS", stay:"30 Days", entry:"Single Entry", days:7, proc:"5–7 Days", appoint:false, base:3948, img:"https://img.goodfon.com/original/1920x1080/a/57/mechet-muscat-oman-nebo-gory-more-doma-zdaniia.jpg", docs:["Passport front & back scan","Passport-size digital photo","Hotel booking & return ticket"]},
   {country:"Saudi Arabia", code:"sa", region:"gulf", type:"E-VISA", valid:"1 YEAR", stay:"90 Days", entry:"Multiple Entry", days:7, proc:"6–7 Days", appoint:false, base:0, img:"https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=900&q=80", docs:["Valid Passport (6+ months)","Passport-size photo","Hotel & flight details"]},
   {country:"Qatar", code:"qa", region:"gulf", type:"E-VISA", valid:"30 DAYS", stay:"30 Days", entry:"Single Entry", days:7, proc:"7–9 Days", appoint:false, base:0, img:"https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=900&q=80", docs:["Passport copy (6+ months valid)","Photo","Hotel booking & return ticket"]},
   {country:"Bahrain", code:"bh", region:"gulf", type:"E-VISA", valid:"30 DAYS", stay:"14–30 Days", entry:"Single Entry", days:5, proc:"4–6 Days", appoint:false, base:0, img:"https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=900&q=80", docs:["Passport scan","Photo","Return flight"]},
@@ -863,6 +863,7 @@ var AIRLINE_DOMAINS = {
   "Oman Air": "omanair.com",
   "SalamAir": "salamair.com",
   "Emirates": "emirates.com",
+  "Kuwait": "kuwaitairways.com",
   "Etihad Airways": "etihad.com",
   "flydubai": "flydubai.com",
   "Air Arabia": "airarabia.com",
@@ -882,7 +883,7 @@ var OTB = [
     {airline:"Air India", price:500},{airline:"IndiGo", price:500},{airline:"SpiceJet", price:450},
     {airline:"Oman Air", price:500},{airline:"Akasa Air", price:750},{airline:"Air Arabia", price:450}
   ]},
-  {country:"OMAN", code:"om", img:"https://images.unsplash.com/photo-1580834341580-82bd5e329a56?auto=format&fit=crop&w=900&q=80", items:[
+  {country:"OMAN", code:"om", img:"https://img.goodfon.com/original/1920x1080/a/57/mechet-muscat-oman-nebo-gory-more-doma-zdaniia.jpg", items:[
     {airline:"Air India", price:600},{airline:"IndiGo", price:500},{airline:"Air Arabia", price:700},
     {airline:"Air India Express", price:600},{airline:"Oman Air", price:500}
   ]},
@@ -950,7 +951,7 @@ var DUMMY_TICKETS = [
     return "https://wa.me/"+CONFIG.phoneIntl+"?text="+encodeURIComponent(finalMsg);
   };
   var inr = function(n){return "₹"+Number(n).toLocaleString("en-IN")};
-  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Dec","Dec"];
   function etaDate(days){
     var dt = new Date();
     dt.setDate(dt.getDate() + (days || 4));
