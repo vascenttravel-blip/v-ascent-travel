@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>V-ASCENT TRAVEL | Flights, Visa, Emigration, OTB &amp; Visa Stamping</title>
+<title>V-ASCENT GROUP | Travel, Mobiles &amp; Digital Services</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -40,7 +40,180 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 [hidden]{display:none !important}
 
-/* Header inspired by lower reference layout */
+/* ===== PORTAL VIEW MANAGER & ZOOM TRANSITION ===== */
+.view-panel{
+  display:none;
+  opacity:0;
+  transform:scale(0.96);
+  transition:all 0.38s cubic-bezier(0.16,1,0.3,1);
+}
+.view-panel.active{
+  display:block;
+  opacity:1;
+  transform:scale(1);
+}
+.portal-zoom-out{
+  animation:portalZoomOut 0.4s forwards;
+}
+.portal-zoom-in{
+  animation:portalZoomIn 0.4s forwards;
+}
+@keyframes portalZoomIn{
+  from{opacity:0;transform:scale(0.88)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes portalZoomOut{
+  from{opacity:1;transform:scale(1)}
+  to{opacity:0;transform:scale(1.12)}
+}
+
+/* Back Navigation Strip */
+.back-strip{
+  position:sticky;top:0;z-index:110;
+  background:rgba(8,10,16,0.96);
+  border-bottom:1px solid var(--border-gold);
+  backdrop-filter:blur(14px);
+  padding:12px 0;
+}
+.back-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btn-back-hub{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,162,75,0.12);border:1px solid var(--border-gold);
+  color:var(--gold-light);padding:7px 18px;border-radius:999px;
+  font-family:var(--font-head);font-size:0.85rem;font-weight:700;cursor:pointer;
+  transition:all 0.22s;
+}
+.btn-back-hub:hover{background:var(--gold-glow);border-color:var(--gold-light);color:#FFFFFF;transform:translateX(-3px)}
+
+/* ===== LANDING HUB DESIGN (Images Reference) ===== */
+.hub-hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:60px 0;position:relative;
+  background:radial-gradient(900px 500px at 50% 25%, rgba(201,162,75,0.14), transparent 70%);
+}
+.hub-header{text-align:center;margin-bottom:46px}
+.hub-emblem{
+  width:104px;height:104px;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 50%, rgba(201,162,75,0.22), #0D111A 75%);
+  border:2px solid var(--border-gold-bright);border-radius:50%;
+  box-shadow:0 0 32px var(--gold-glow), inset 0 0 16px rgba(201,162,75,0.2);
+}
+.hub-emblem svg{width:64px;height:64px;color:var(--gold-light);filter:drop-shadow(0 2px 8px rgba(0,0,0,0.8))}
+.hub-title{
+  font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;letter-spacing:0.08em;
+  background:linear-gradient(135deg,#FFFFFF 30%,var(--gold-light) 90%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:6px;
+}
+.hub-sub{
+  font-family:var(--font-head);font-size:0.88rem;letter-spacing:0.2em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:12px;
+}
+.hub-tagline{color:var(--text-mute);font-size:0.96rem;max-width:680px;margin:0 auto}
+
+/* 4 Main Business Cards */
+.hub-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+  max-width:1100px;margin:0 auto 50px;
+}
+.hub-card{
+  background:linear-gradient(150deg,#101522,#090C14);
+  border:1px solid var(--border-gold);border-radius:24px;
+  padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;min-height:240px;
+  box-shadow:0 20px 48px rgba(0,0,0,0.65);cursor:pointer;
+  transition:all 0.32s cubic-bezier(0.16,1,0.3,1);
+}
+.hub-card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(400px 200px at 80% 20%, rgba(201,162,75,0.12), transparent 70%);
+  pointer-events:none;
+}
+.hub-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  border-color:var(--gold-light);
+  box-shadow:0 26px 60px rgba(0,0,0,0.8), 0 0 30px var(--gold-glow);
+}
+.hub-badge{
+  font-family:var(--font-head);font-size:0.75rem;font-weight:700;
+  color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;
+}
+.hub-card-title{
+  font-size:1.45rem;color:#FFFFFF;margin-bottom:8px;font-weight:700;
+}
+.hub-card-desc{
+  font-size:0.86rem;color:var(--text-mute);line-height:1.5;margin-bottom:22px;
+}
+.btn-enter-hub{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:transparent;color:var(--gold-light);
+  border:1px solid var(--border-gold);font-family:var(--font-head);
+  font-size:0.82rem;font-weight:700;letter-spacing:0.08em;
+  padding:11px 22px;border-radius:10px;cursor:pointer;
+  transition:all 0.22s;text-transform:uppercase;align-self:flex-start;
+}
+.hub-card:hover .btn-enter-hub{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:#080A10;border-color:var(--gold-light);
+}
+
+/* Hub About Overview */
+.hub-about-strip{
+  max-width:960px;margin:0 auto;text-align:center;
+  background:rgba(13,17,26,0.7);border:1px solid var(--border-gold);
+  border-radius:20px;padding:32px 28px;box-shadow:0 16px 40px rgba(0,0,0,0.5);
+}
+.hub-about-strip h3{font-size:1.35rem;color:var(--gold-light);margin-bottom:10px}
+.hub-about-strip p{color:var(--text-mute);font-size:0.9rem;line-height:1.65;margin-bottom:18px}
+.hub-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.hub-pill{
+  background:rgba(201,162,75,0.08);border:1px solid var(--border-gold);
+  color:#FFFFFF;font-size:0.78rem;padding:5px 14px;border-radius:999px;
+}
+
+/* ===== PHONE BUSINESS HUB ===== */
+.sec-phone{padding:60px 0 80px}
+.phone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:34px}
+.phone-card{
+  background:var(--bg-card);border:1px solid var(--border-gold);
+  border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;
+  box-shadow:0 16px 36px rgba(0,0,0,0.55);transition:all 0.28s;
+  position:relative;overflow:hidden;
+}
+.phone-card:hover{transform:translateY(-6px);border-color:var(--gold-light);box-shadow:0 22px 50px rgba(0,0,0,0.75)}
+.phone-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.phone-brand{font-size:0.75rem;font-weight:700;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase}
+.phone-tag{background:rgba(201,162,75,0.12);color:var(--gold-light);border:1px solid var(--border-gold);font-size:0.7rem;padding:2px 8px;border-radius:999px}
+.phone-name{font-size:1.2rem;font-weight:700;color:#FFFFFF;margin-bottom:4px}
+.phone-spec{font-size:0.8rem;color:var(--text-mute);margin-bottom:14px}
+.phone-price-box{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border-gold);
+  border-radius:12px;padding:12px 14px;display:flex;align-items:center;
+  justify-content:space-between;margin-top:auto;margin-bottom:14px;
+}
+.phone-price{font-size:1.25rem;font-weight:700;color:var(--gold-light);font-family:var(--font-head)}
+
+/* Phone Inventory Table */
+.phone-tbl-box{background:var(--bg-card);border:1px solid var(--border-gold);border-radius:16px;overflow-x:auto;padding:12px}
+
+/* ===== DIGITAL DOCUMENTS HUB ===== */
+.sec-doc{padding:60px 0 80px}
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.doc-card{
+  background:var(--bg-card);border:1px solid var(--border-gold);
+  border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;
+  box-shadow:0 16px 36px rgba(0,0,0,0.55);transition:all 0.28s;
+}
+.doc-card:hover{transform:translateY(-6px);border-color:var(--gold-light)}
+.doc-icon{font-size:2rem;margin-bottom:12px}
+.doc-title{font-size:1.2rem;color:var(--gold-light);margin-bottom:10px}
+.doc-list{list-style:none;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;font-size:0.86rem;color:var(--text-mute)}
+.doc-list li{display:flex;align-items:center;gap:8px}
+.doc-list li::before{content:"✓";color:var(--gold-light);font-weight:700}
+
+/* ===== TRAVEL PORTAL CSS (EXACT UNTOUCHED CODE) ===== */
 header{
   position:sticky;top:0;z-index:100;
   background:rgba(8,10,16,0.94);
@@ -514,6 +687,9 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
   .luxury-flight-grid{grid-template-columns:repeat(2,1fr)}
   .pvisa-grid{grid-template-columns:repeat(2,1fr)}
   .otb-grid{grid-template-columns:repeat(2,1fr)}
+  .hub-grid{grid-template-columns:1fr}
+  .phone-grid{grid-template-columns:repeat(2,1fr)}
+  .doc-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:980px){
   .sky-bar{grid-template-columns:1fr 1fr;gap:8px}
@@ -530,6 +706,8 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
   .emig-grid{grid-template-columns:1fr}
   .otb-grid{grid-template-columns:1fr}
   .lf-card{grid-template-columns:1fr}
+  .phone-grid{grid-template-columns:1fr}
+  .doc-grid{grid-template-columns:1fr}
 }
 @media(max-width:680px){
   .logo-img{height:34px}
@@ -541,241 +719,450 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
 </head>
 <body>
 
-<header><div class="wrap">
-  <a class="brand" href="#top" id="brandLogo">
-    <img class="logo-img" id="logoImgEl" alt="V-ASCENT TRAVEL Logo">
-    <span class="brand-name" id="logoTextEl">V-ASCENT TRAVEL</span>
-  </a>
-
-  <div class="nav-right">
-    <div class="header-phone">
-      <span>📞</span>
-      <a href="tel:+916390630017">+91 63906 30017</a>
-      <button type="button" class="copy-pill" id="copyPhoneBtn" title="Copy Number">Copy</button>
-    </div>
-
-    <div class="srv-drop">
-      <button type="button" class="srv-btn" id="srvToggle" aria-expanded="false">Services ▾</button>
-      <div class="srv-menu" id="srvMenu">
-        <a href="#top" id="navFlights">✈ Flights <span>→</span></a>
-        <a href="#fares">🔥 Best Fares <span>→</span></a>
-        <a href="#visa" id="navVisa">🛂 Visa <span>→</span></a>
-        <a href="#emigration" id="navEmig">🛡️ Emigration <span>→</span></a>
-        <a href="#otb" id="navOtb">✅ OK to Board <span>→</span></a>
-        <a href="#stamping">📌 Visa Stamping <span>→</span></a>
-        <a href="#dummy">🎫 Dummy Ticket <span>→</span></a>
-        <a href="#contact">📞 Contact <span>→</span></a>
-      </div>
-    </div>
-
-    <div class="auth-slot">
-      <div id="googleSignInBtn"></div>
-      <div class="user-chip" id="userChip">
-        <img id="userAvatar" src="" alt="User">
-        <span id="userName"></span>
-        <button type="button" class="signout-btn" id="signOutBtn">Logout</button>
-      </div>
-    </div>
-  </div>
-</div></header>
-
-<main id="top">
-<div class="hero">
-  <div class="slider-bg">
-    <div class="slide on" id="sl0"></div>
-    <div class="slide" id="sl1"></div>
-    <div class="slide" id="sl2"></div>
-  </div>
-
-  <div class="wrap">
-    <div class="mode-pills" role="tablist">
-      <button type="button" class="pill on" id="modeFlights">✈ Flights</button>
-      <button type="button" class="pill" id="modeVisa">🛂 Visa</button>
-      <button type="button" class="pill" id="modeEmig">🛡️ Emigration</button>
-      <button type="button" class="pill" id="modeOtb">✅ OK to Board</button>
-    </div>
-
-    <h1 id="heroTitle">Millions of cheap flights. One simple search.</h1>
-    <p class="tag" id="heroTag">Best fares on domestic and international flights. Instant WhatsApp confirmation.</p>
-
-    <!-- FLIGHTS PANEL -->
-    <div id="flightsBox" class="sky-card">
-      <div class="sky-controls">
-        <select class="sky-select" id="tripType" aria-label="Trip type">
-          <option value="One way" selected>One way</option>
-          <option value="Round trip">Roundtrip</option>
-        </select>
-        <select class="sky-select" id="bagType" aria-label="Baggage preference">
-          <option value="Standard baggage">Bags: Standard</option>
-          <option value="Cabin bag only (Lowest fare)">Cabin bag only</option>
-          <option value="Extra check-in baggage">Extra check-in bag</option>
-        </select>
+<!-- ========================================== -->
+<!-- 1. MAIN LANDING HUB VIEW (HOME / ENTRY VIEW) -->
+<!-- ========================================== -->
+<div id="viewHub" class="view-panel active">
+  <div class="hub-hero">
+    <div class="wrap">
+      
+      <div class="hub-header">
+        <div class="hub-emblem" title="V-ASCENT GROUP">
+          <!-- Wings V luxury SVG Emblem -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 14L32 54L52 14H42L32 36L22 14H12Z" fill="currentColor"/>
+            <path d="M6 18C15 18 22 22 27 29L23 35C18 28 12 24 6 24V18Z" fill="currentColor" opacity="0.75"/>
+            <path d="M58 18C49 18 42 22 37 29L41 35C46 28 52 24 58 24V18Z" fill="currentColor" opacity="0.75"/>
+            <path d="M26 12L32 21L38 12H26Z" fill="currentColor" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="hub-sub">ENTERPRISE • COMMERCE • TRAVEL • SERVICES</div>
+        <h1 class="hub-title">V-ASCENT GROUP</h1>
+        <p class="hub-tagline">Your trusted gateway for international travel, smartphone retail &amp; official business document facilitation in Deoria &amp; beyond.</p>
       </div>
 
-      <div class="sky-bar">
-        <div class="sky-field swap-wrap">
-          <label for="qFrom">From</label>
-          <input id="qFrom" type="text" placeholder="Country, city or airport" autocomplete="off">
-          <div class="ac-list" id="acFrom" hidden></div>
-          <button class="swap-btn" id="qSwap" type="button" aria-label="Swap From and To">⇄</button>
-        </div>
-
-        <div class="sky-field">
-          <label for="qTo">To</label>
-          <input id="qTo" type="text" placeholder="Country, city or airport" autocomplete="off">
-          <div class="ac-list" id="acTo" hidden></div>
-        </div>
-
-        <div class="sky-field">
-          <label for="qDate">Depart</label>
-          <input id="qDate" type="date">
-        </div>
-
-        <div class="sky-field">
-          <label for="qRet">Return</label>
-          <input id="qRet" type="date" disabled>
-        </div>
-
-        <div class="sky-field last-f">
-          <label for="qTrav">Travelers and cabin class</label>
-          <button class="tr-btn" id="qTrav" type="button">1 Adult, Economy</button>
-          <div class="panel" id="panel" hidden>
-            <div class="cnt"><div>Adults<small>12+ years</small></div><div><button type="button" data-k="a" data-d="-1">−</button><span class="n" id="nA">1</span><button type="button" data-k="a" data-d="1">+</button></div></div>
-            <div class="cnt"><div>Children<small>2 to 12 years</small></div><div><button type="button" data-k="c" data-d="-1">−</button><span class="n" id="nC">0</span><button type="button" data-k="c" data-d="1">+</button></div></div>
-            <div class="cnt"><div>Infants<small>0 to 2 years</small></div><div><button type="button" data-k="i" data-d="-1">−</button><span class="n" id="nI">0</span><button type="button" data-k="i" data-d="1">+</button></div></div>
-            <label for="qCls">Cabin Class</label>
-            <select id="qCls"><option selected>Economy</option><option>Premium Economy</option><option>Business</option><option>First Class</option></select>
-            <button type="button" class="btn-gold-outline" id="qDone" style="margin-top:10px;width:100%">Apply</button>
+      <!-- 4 Portals (Zoom-in Cards) -->
+      <div class="hub-grid">
+        <!-- 1. Travel Hub Card -->
+        <div class="hub-card" data-portal="travel">
+          <div>
+            <div class="hub-badge">V-ASCENT TRAVEL / VSN TRAVEL</div>
+            <div class="hub-card-title">✈ Travel &amp; Tours Hub</div>
+            <div class="hub-card-desc">Flights, 12 Visas, 6 Emigration (POE) clearings, Airline OK to Board rates, Visa stamping &amp; verifiable dummy tickets.</div>
           </div>
+          <button type="button" class="btn-enter-hub">Enter Travel Hub →</button>
         </div>
 
-        <button class="sky-search-btn" id="qGo" type="button">Search</button>
-      </div>
+        <!-- 2. Phone Store Card -->
+        <div class="hub-card" data-portal="phones">
+          <div>
+            <div class="hub-badge">V-ASCENT MOBILES</div>
+            <div class="hub-card-title">📱 Phones &amp; Mobile Store</div>
+            <div class="hub-card-desc">Best rates for 15+ top smartphone models (Apple, Samsung, OnePlus, Redmi, Vivo). Express home delivery in Deoria.</div>
+          </div>
+          <button type="button" class="btn-enter-hub">Enter Phone Store →</button>
+        </div>
 
-      <div class="sky-checks">
-        <label><input type="checkbox" id="chkNearbyFrom"> Add nearby airports</label>
-        <label><input type="checkbox" id="chkDirect"> Direct flights</label>
-      </div>
+        <!-- 3. Documents Portal Card -->
+        <div class="hub-card" data-portal="docs">
+          <div>
+            <div class="hub-badge">V-ASCENT DOCUMENTS</div>
+            <div class="hub-card-title">📑 Document &amp; Digital Portal</div>
+            <div class="hub-card-desc">New passport files, PAN cards, GST &amp; MSME registrations, vehicle/health insurance &amp; online government form work.</div>
+          </div>
+          <button type="button" class="btn-enter-hub">Enter Digital Portal →</button>
+        </div>
 
-      <div class="chips"><span>Special fares:</span>
-        <label><input type="radio" name="sf" value="Regular" checked>Regular</label>
-        <label><input type="radio" name="sf" value="Student">Student</label>
-        <label><input type="radio" name="sf" value="Senior Citizen">Senior Citizen</label>
-        <label><input type="radio" name="sf" value="Armed Forces">Armed Forces</label>
-        <label><input type="radio" name="sf" value="Doctor and Nurse">Doctor &amp; Nurse</label>
-      </div>
-
-      <div class="routes" id="routes" aria-label="Top flight routes"></div>
-      <div id="liveResults" class="live-res" hidden></div>
-      <p class="note">Type any city name or airport code (e.g. Delhi, Lucknow, Gorakhpur, Mumbai, Dubai, AUH, DEL, LKO) to view live flights &amp; book instantly on WhatsApp.</p>
-    </div>
-
-    <!-- VISA PANEL (HERO) -->
-    <div id="visaBox" class="sky-card" hidden>
-      <div style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap">
-        <input type="text" id="visaSearch" placeholder="Search country (e.g. UAE, Oman, Saudi Arabia, Thailand)..." style="flex:1;min-width:260px;padding:12px 18px;border-radius:10px;border:1px solid var(--border-gold);background:#090C12;color:#fff;outline:none">
-        <div id="visaFilters" style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="pill on" data-f="all">All 12 Visas</button>
-          <button type="button" class="pill" data-f="e-visa">E-Visa</button>
-          <button type="button" class="pill" data-f="gulf">Gulf</button>
-          <button type="button" class="pill" data-f="asia">Asia</button>
+        <!-- 4. Group Portfolio / About Card -->
+        <div class="hub-card" data-portal="about">
+          <div>
+            <div class="hub-badge">DEORIA HEADQUARTERS</div>
+            <div class="hub-card-title">🏢 About V-Ascent Group</div>
+            <div class="hub-card-desc">Founded with a vision to simplify mobility, retail &amp; essential enterprise solutions. Rooted in Deoria, Uttar Pradesh-274001.</div>
+          </div>
+          <button type="button" class="btn-enter-hub">View Group Portfolio →</button>
         </div>
       </div>
-      <div class="pvisa-grid" id="visaHeroCards"></div>
+
+      <!-- Bottom Trust Strip -->
+      <div class="hub-about-strip">
+        <h3>V-ASCENT GROUP ENTERPRISE</h3>
+        <p>Connecting people and commerce with transparency, speed, and 24/7 dedicated local support across Eastern UP, Bihar, and global flight routes.</p>
+        <div class="hub-pills">
+          <span class="hub-pill">✓ MSME Registered</span>
+          <span class="hub-pill">✓ 24/7 WhatsApp Support</span>
+          <span class="hub-pill">✓ Express Deoria Delivery</span>
+          <span class="hub-pill">✓ Verified Airline PNRs</span>
+        </div>
+      </div>
+
     </div>
   </div>
-  <div class="dots" id="dots"></div>
 </div>
 
-<!-- TODAY'S BEST FARES -->
-<section class="fares" id="fares"><div class="wrap">
-  <h2>Today’s Best Flight Fares</h2>
-  <p class="sub" id="fareSub"></p>
-  <div class="luxury-flight-grid" id="luxuryFlightGrid"></div>
-  <div class="tblbox"><table class="tbl"><thead><tr><th>Route</th><th>Type</th><th>Starting fare</th><th>Action</th></tr></thead><tbody id="fareBody"></tbody></table></div>
-  <p class="note">Fares change daily and are subject to availability. Confirm the final fare on WhatsApp.</p>
-</div></section>
 
-<!-- VISA ASSISTANCE (12 DESTINATIONS) -->
-<section class="visa-sec" id="visa"><div class="wrap">
-  <h2>Visa Assistance (12 Destinations)</h2>
-  <p class="sub">Portrait visa guide with Type, Validity &amp; Fees. Click any country for full rules &amp; WhatsApp application.</p>
-  <div class="pvisa-grid" id="visaShowcaseGrid"></div>
-</div></section>
-
-<!-- EMIGRATION CLEARANCE -->
-<section class="emig-sec" id="emigration"><div class="wrap">
-  <h2>Emigration Clearance (6 Gulf Countries)</h2>
-  <p class="sub">POE Emigration Clearance, PBBY Insurance &amp; e-Migrate assistance for K.S.A., Qatar, Oman, Bahrain, Kuwait &amp; UAE.</p>
-  <div class="emig-notice">
-    <strong>Notice:</strong> Emigration charges vary based on document status. Connect with us via WhatsApp for exact fees and eligibility.
-  </div>
-  <div class="emig-grid" id="emigCards"></div>
-  <div class="emig-docs-box">
-    <div class="emig-docs-title">Common Documents Required for Emigration Clearance</div>
-    <div class="emig-docs-list">
-      <span>✓ Original Passport (ECR, 6+ months valid)</span>
-      <span>✓ Valid Employment Visa Copy</span>
-      <span>✓ Employment Contract / Offer Letter</span>
-      <span>✓ PBBY Insurance Policy</span>
-      <span>✓ Confirmed Flight Ticket (if booked)</span>
-      <span>✓ Passport Photo &amp; Nominee Details</span>
+<!-- ========================================== -->
+<!-- 2. TRAVEL PORTAL VIEW (YOUR UNTOUCHED CODE)-->
+<!-- ========================================== -->
+<div id="viewTravel" class="view-panel">
+  <!-- Back button to return to Landing Hub -->
+  <div class="back-strip">
+    <div class="wrap">
+      <button type="button" class="btn-back-hub" data-tohub="true">← Back to Group Hub</button>
+      <span style="font-family:var(--font-head);font-size:0.85rem;color:var(--gold-light)">V-ASCENT TRAVEL PORTAL</span>
     </div>
   </div>
-  <div class="emig-disc">
-    <strong>Disclaimer &amp; Refund Policy:</strong> All services are provided by V-ASCENT TRAVEL. Emigration charges, service availability, and processing timelines are subject to terms and document verification.
-  </div>
-</div></section>
 
-<!-- OK TO BOARD (OTB) -->
-<section class="otb-sec" id="otb"><div class="wrap">
-  <h2>OK to Board (OTB) Rate List</h2>
-  <p class="sub">Country-wise and airline-wise OK to Board (OTB) charges for Gulf routes. Connect via WhatsApp for instant processing.</p>
-  <div class="otb-grid" id="otbGrid"></div>
-  <p class="note">OK to Board (OTB) charges are subject to airline rules and document verification.</p>
-</div></section>
+  <header><div class="wrap">
+    <a class="brand" href="#top" id="brandLogo">
+      <img class="logo-img" id="logoImgEl" alt="V-ASCENT TRAVEL Logo">
+      <span class="brand-name" id="logoTextEl">V-ASCENT TRAVEL</span>
+    </a>
 
-<!-- VISA STAMPING -->
-<section class="stamp-sec" id="stamping"><div class="wrap">
-  <h2>Visa Stamping</h2>
-  <p class="sub">Reliable embassy visa stamping services for Abu Dhabi, Kuwait &amp; Saudi Arabia.</p>
-  <div class="stamp-grid" id="stampGrid"></div>
-</div></section>
+    <div class="nav-right">
+      <div class="header-phone">
+        <span>📞</span>
+        <a href="tel:+916390630017">+91 63906 30017</a>
+        <button type="button" class="copy-pill" id="copyPhoneBtn" title="Copy Number">Copy</button>
+      </div>
 
-<!-- DUMMY TICKET -->
-<section class="dummy-sec" id="dummy"><div class="wrap">
-  <h2>Dummy Ticket</h2>
-  <p class="sub">Flight &amp; hotel reservation with verifiable PNR for visa applications and immigration proof.</p>
-  <div class="dummy-box">
-    <div class="dummy-badges">
-      <span class="dummy-badge">⚡ Instant Delivery</span>
-      <span class="dummy-badge">✅ Verifiable PNR</span>
-      <span class="dummy-badge">🛂 Valid for Embassy &amp; Visa</span>
+      <div class="srv-drop">
+        <button type="button" class="srv-btn" id="srvToggle" aria-expanded="false">Services ▾</button>
+        <div class="srv-menu" id="srvMenu">
+          <a href="#top" id="navFlights">✈ Flights <span>→</span></a>
+          <a href="#fares">🔥 Best Fares <span>→</span></a>
+          <a href="#visa" id="navVisa">🛂 Visa <span>→</span></a>
+          <a href="#emigration" id="navEmig">🛡️ Emigration <span>→</span></a>
+          <a href="#otb" id="navOtb">✅ OK to Board <span>→</span></a>
+          <a href="#stamping">📌 Visa Stamping <span>→</span></a>
+          <a href="#dummy">🎫 Dummy Ticket <span>→</span></a>
+          <a href="#contact">📞 Contact <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="auth-slot">
+        <div id="googleSignInBtn"></div>
+        <div class="user-chip" id="userChip">
+          <img id="userAvatar" src="" alt="User">
+          <span id="userName"></span>
+          <button type="button" class="signout-btn" id="signOutBtn">Logout</button>
+        </div>
+      </div>
     </div>
-    <div class="dummy-rows" id="dummyRows"></div>
-  </div>
-</div></section>
+  </div></header>
 
-<!-- COMPACT CONTACT -->
-<section class="contact-compact-sec" id="contact"><div class="wrap">
-  <div class="contact-strip">
-    <div>
-      <strong style="font-family:var(--font-head);font-size:1.25rem;color:var(--gold-light)">V-ASCENT TRAVEL</strong>
-      <div style="font-size:0.84rem;color:var(--text-mute)" id="cAddr">Deoria, Uttar Pradesh-274001</div>
+  <main id="top">
+  <div class="hero">
+    <div class="slider-bg">
+      <div class="slide on" id="sl0"></div>
+      <div class="slide" id="sl1"></div>
+      <div class="slide" id="sl2"></div>
     </div>
-    <div class="contact-info-list">
-      <span>📞 Call / WhatsApp: <a href="tel:+916390630017">+91 63906 30017</a></span>
-      <span>📞 Alternate: <a href="tel:+916390639035">+91 63906 39035</a></span>
-      <span>✉️ Email: <a href="mailto:vascenttravel@gmail.com">vascenttravel@gmail.com</a></span>
+
+    <div class="wrap">
+      <div class="mode-pills" role="tablist">
+        <button type="button" class="pill on" id="modeFlights">✈ Flights</button>
+        <button type="button" class="pill" id="modeVisa">🛂 Visa</button>
+        <button type="button" class="pill" id="modeEmig">🛡️ Emigration</button>
+        <button type="button" class="pill" id="modeOtb">✅ OK to Board</button>
+      </div>
+
+      <h1 id="heroTitle">Millions of cheap flights. One simple search.</h1>
+      <p class="tag" id="heroTag">Best fares on domestic and international flights. Instant WhatsApp confirmation.</p>
+
+      <!-- FLIGHTS PANEL -->
+      <div id="flightsBox" class="sky-card">
+        <div class="sky-controls">
+          <select class="sky-select" id="tripType" aria-label="Trip type">
+            <option value="One way" selected>One way</option>
+            <option value="Round trip">Roundtrip</option>
+          </select>
+          <select class="sky-select" id="bagType" aria-label="Baggage preference">
+            <option value="Standard baggage">Bags: Standard</option>
+            <option value="Cabin bag only (Lowest fare)">Cabin bag only</option>
+            <option value="Extra check-in baggage">Extra check-in bag</option>
+          </select>
+        </div>
+
+        <div class="sky-bar">
+          <div class="sky-field swap-wrap">
+            <label for="qFrom">From</label>
+            <input id="qFrom" type="text" placeholder="Country, city or airport" autocomplete="off">
+            <div class="ac-list" id="acFrom" hidden></div>
+            <button class="swap-btn" id="qSwap" type="button" aria-label="Swap From and To">⇄</button>
+          </div>
+
+          <div class="sky-field">
+            <label for="qTo">To</label>
+            <input id="qTo" type="text" placeholder="Country, city or airport" autocomplete="off">
+            <div class="ac-list" id="acTo" hidden></div>
+          </div>
+
+          <div class="sky-field">
+            <label for="qDate">Depart</label>
+            <input id="qDate" type="date">
+          </div>
+
+          <div class="sky-field">
+            <label for="qRet">Return</label>
+            <input id="qRet" type="date" disabled>
+          </div>
+
+          <div class="sky-field last-f">
+            <label for="qTrav">Travelers and cabin class</label>
+            <button class="tr-btn" id="qTrav" type="button">1 Adult, Economy</button>
+            <div class="panel" id="panel" hidden>
+              <div class="cnt"><div>Adults<small>12+ years</small></div><div><button type="button" data-k="a" data-d="-1">−</button><span class="n" id="nA">1</span><button type="button" data-k="a" data-d="1">+</button></div></div>
+              <div class="cnt"><div>Children<small>2 to 12 years</small></div><div><button type="button" data-k="c" data-d="-1">−</button><span class="n" id="nC">0</span><button type="button" data-k="c" data-d="1">+</button></div></div>
+              <div class="cnt"><div>Infants<small>0 to 2 years</small></div><div><button type="button" data-k="i" data-d="-1">−</button><span class="n" id="nI">0</span><button type="button" data-k="i" data-d="1">+</button></div></div>
+              <label for="qCls">Cabin Class</label>
+              <select id="qCls"><option selected>Economy</option><option>Premium Economy</option><option>Business</option><option>First Class</option></select>
+              <button type="button" class="btn-gold-outline" id="qDone" style="margin-top:10px;width:100%">Apply</button>
+            </div>
+          </div>
+
+          <button class="sky-search-btn" id="qGo" type="button">Search</button>
+        </div>
+
+        <div class="sky-checks">
+          <label><input type="checkbox" id="chkNearbyFrom"> Add nearby airports</label>
+          <label><input type="checkbox" id="chkDirect"> Direct flights</label>
+        </div>
+
+        <div class="chips"><span>Special fares:</span>
+          <label><input type="radio" name="sf" value="Regular" checked>Regular</label>
+          <label><input type="radio" name="sf" value="Student">Student</label>
+          <label><input type="radio" name="sf" value="Senior Citizen">Senior Citizen</label>
+          <label><input type="radio" name="sf" value="Armed Forces">Armed Forces</label>
+          <label><input type="radio" name="sf" value="Doctor and Nurse">Doctor &amp; Nurse</label>
+        </div>
+
+        <div class="routes" id="routes" aria-label="Top flight routes"></div>
+        <div id="liveResults" class="live-res" hidden></div>
+        <p class="note">Type any city name or airport code (e.g. Delhi, Lucknow, Gorakhpur, Mumbai, Dubai, AUH, DEL, LKO) to view live flights &amp; book instantly on WhatsApp.</p>
+      </div>
+
+      <!-- VISA PANEL (HERO) -->
+      <div id="visaBox" class="sky-card" hidden>
+        <div style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap">
+          <input type="text" id="visaSearch" placeholder="Search country (e.g. UAE, Oman, Saudi Arabia, Thailand)..." style="flex:1;min-width:260px;padding:12px 18px;border-radius:10px;border:1px solid var(--border-gold);background:#090C12;color:#fff;outline:none">
+          <div id="visaFilters" style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="pill on" data-f="all">All 12 Visas</button>
+            <button type="button" class="pill" data-f="e-visa">E-Visa</button>
+            <button type="button" class="pill" data-f="gulf">Gulf</button>
+            <button type="button" class="pill" data-f="asia">Asia</button>
+          </div>
+        </div>
+        <div class="pvisa-grid" id="visaHeroCards"></div>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- TODAY'S BEST FARES -->
+  <section class="fares" id="fares"><div class="wrap">
+    <h2>Today’s Best Flight Fares</h2>
+    <p class="sub" id="fareSub"></p>
+    <div class="luxury-flight-grid" id="luxuryFlightGrid"></div>
+    <div class="tblbox"><table class="tbl"><thead><tr><th>Route</th><th>Type</th><th>Starting fare</th><th>Action</th></tr></thead><tbody id="fareBody"></tbody></table></div>
+    <p class="note">Fares change daily and are subject to availability. Confirm the final fare on WhatsApp.</p>
+  </div></section>
+
+  <!-- VISA ASSISTANCE (12 DESTINATIONS) -->
+  <section class="visa-sec" id="visa"><div class="wrap">
+    <h2>Visa Assistance (12 Destinations)</h2>
+    <p class="sub">Portrait visa guide with Type, Validity &amp; Fees. Click any country for full rules &amp; WhatsApp application.</p>
+    <div class="pvisa-grid" id="visaShowcaseGrid"></div>
+  </div></section>
+
+  <!-- EMIGRATION CLEARANCE -->
+  <section class="emig-sec" id="emigration"><div class="wrap">
+    <h2>Emigration Clearance (6 Gulf Countries)</h2>
+    <p class="sub">POE Emigration Clearance, PBBY Insurance &amp; e-Migrate assistance for K.S.A., Qatar, Oman, Bahrain, Kuwait &amp; UAE.</p>
+    <div class="emig-notice">
+      <strong>Notice:</strong> Emigration charges vary based on document status. Connect with us via WhatsApp for exact fees and eligibility.
+    </div>
+    <div class="emig-grid" id="emigCards"></div>
+    <div class="emig-docs-box">
+      <div class="emig-docs-title">Common Documents Required for Emigration Clearance</div>
+      <div class="emig-docs-list">
+        <span>✓ Original Passport (ECR, 6+ months valid)</span>
+        <span>✓ Valid Employment Visa Copy</span>
+        <span>✓ Employment Contract / Offer Letter</span>
+        <span>✓ PBBY Insurance Policy</span>
+        <span>✓ Confirmed Flight Ticket (if booked)</span>
+        <span>✓ Passport Photo &amp; Nominee Details</span>
+      </div>
+    </div>
+    <div class="emig-disc">
+      <strong>Disclaimer &amp; Refund Policy:</strong> All services are provided by V-ASCENT TRAVEL. Emigration charges, service availability, and processing timelines are subject to terms and document verification.
+    </div>
+  </div></section>
+
+  <!-- OK TO BOARD (OTB) -->
+  <section class="otb-sec" id="otb"><div class="wrap">
+    <h2>OK to Board (OTB) Rate List</h2>
+    <p class="sub">Country-wise and airline-wise OK to Board (OTB) charges for Gulf routes. Connect via WhatsApp for instant processing.</p>
+    <div class="otb-grid" id="otbGrid"></div>
+    <p class="note">OK to Board (OTB) charges are subject to airline rules and document verification.</p>
+  </div></section>
+
+  <!-- VISA STAMPING -->
+  <section class="stamp-sec" id="stamping"><div class="wrap">
+    <h2>Visa Stamping</h2>
+    <p class="sub">Reliable embassy visa stamping services for Abu Dhabi, Kuwait &amp; Saudi Arabia.</p>
+    <div class="stamp-grid" id="stampGrid"></div>
+  </div></section>
+
+  <!-- DUMMY TICKET -->
+  <section class="dummy-sec" id="dummy"><div class="wrap">
+    <h2>Dummy Ticket</h2>
+    <p class="sub">Flight &amp; hotel reservation with verifiable PNR for visa applications and immigration proof.</p>
+    <div class="dummy-box">
+      <div class="dummy-badges">
+        <span class="dummy-badge">⚡ Instant Delivery</span>
+        <span class="dummy-badge">✅ Verifiable PNR</span>
+        <span class="dummy-badge">🛂 Valid for Embassy &amp; Visa</span>
+      </div>
+      <div class="dummy-rows" id="dummyRows"></div>
+    </div>
+  </div></section>
+
+  <!-- COMPACT CONTACT -->
+  <section class="contact-compact-sec" id="contact"><div class="wrap">
+    <div class="contact-strip">
+      <div>
+        <strong style="font-family:var(--font-head);font-size:1.25rem;color:var(--gold-light)">V-ASCENT TRAVEL</strong>
+        <div style="font-size:0.84rem;color:var(--text-mute)" id="cAddr">Deoria, Uttar Pradesh-274001</div>
+      </div>
+      <div class="contact-info-list">
+        <span>📞 Call / WhatsApp: <a href="tel:+916390630017">+91 63906 30017</a></span>
+        <span>📞 Alternate: <a href="tel:+916390639035">+91 63906 39035</a></span>
+        <span>✉️ Email: <a href="mailto:vascenttravel@gmail.com">vascenttravel@gmail.com</a></span>
+      </div>
+    </div>
+  </div></section>
+  </main>
+
+  <footer><div class="wrap">&copy; <span id="yr"></span> V-ASCENT TRAVEL. All rights reserved.</div></footer>
+</div>
+
+
+<!-- ========================================== -->
+<!-- 3. PHONES BUSINESS HUB (V-ASCENT MOBILES)  -->
+<!-- ========================================== -->
+<div id="viewPhones" class="view-panel">
+  <div class="back-strip">
+    <div class="wrap">
+      <button type="button" class="btn-back-hub" data-tohub="true">← Back to Group Hub</button>
+      <span style="font-family:var(--font-head);font-size:0.85rem;color:var(--gold-light)">V-ASCENT MOBILES &amp; PHONES STORE</span>
     </div>
   </div>
-</div></section>
-</main>
 
-<footer><div class="wrap">&copy; <span id="yr"></span> V-ASCENT TRAVEL. All rights reserved.</div></footer>
-<a class="fab" id="fab" target="_blank" rel="noopener">💬 WhatsApp us</a>
+  <section class="sec-phone"><div class="wrap">
+    <div style="text-align:center;margin-bottom:34px">
+      <h2>Premium Smartphone Store &amp; Home Delivery</h2>
+      <p class="sub">Best rates on 100% genuine sealed pack devices. Call or order on WhatsApp for express home delivery in Deoria.</p>
+    </div>
 
-<!-- VISA MODAL -->
+    <!-- 6 Featured Phone Cards -->
+    <div class="phone-grid" id="phoneCardGrid"></div>
+
+    <!-- 15+ All Models Table & Instant WhatsApp Inquiry -->
+    <h3 style="font-size:1.3rem;color:var(--gold-light);margin-bottom:14px">15+ More Top Smartphone Models in Stock</h3>
+    <div class="phone-tbl-box">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Model &amp; Brand</th>
+            <th>Configuration</th>
+            <th>Offer Price</th>
+            <th>Delivery Status</th>
+            <th>Order Action</th>
+          </tr>
+        </thead>
+        <tbody id="phoneTableBody"></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:24px;text-align:center">
+      <a class="btn-wa-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/916390630017?text=Hello%20V-Ascent%20Mobiles,%20please%20share%20the%20full%20today%20phone%20price%20list%20and%20stock%20availability.">
+        💬 Ask for Other Phone Models &amp; Accessories on WhatsApp
+      </a>
+    </div>
+  </div></section>
+</div>
+
+
+<!-- ========================================== -->
+<!-- 4. DIGITAL & DOCUMENT SERVICES HUB         -->
+<!-- ========================================== -->
+<div id="viewDocs" class="view-panel">
+  <div class="back-strip">
+    <div class="wrap">
+      <button type="button" class="btn-back-hub" data-tohub="true">← Back to Group Hub</button>
+      <span style="font-family:var(--font-head);font-size:0.85rem;color:var(--gold-light)">OFFICIAL DOCUMENT &amp; DIGITAL ASSISTANCE</span>
+    </div>
+  </div>
+
+  <section class="sec-doc"><div class="wrap">
+    <div style="text-align:center;margin-bottom:36px">
+      <h2>Document &amp; Business Digital Services</h2>
+      <p class="sub">End-to-end assistance for online government portals, registrations, insurance policies and verified documentation.</p>
+    </div>
+
+    <div class="doc-grid" id="docGrid"></div>
+  </div></section>
+</div>
+
+
+<!-- ========================================== -->
+<!-- 5. ABOUT V-ASCENT GROUP PORTFOLIO          -->
+<!-- ========================================== -->
+<div id="viewAbout" class="view-panel">
+  <div class="back-strip">
+    <div class="wrap">
+      <button type="button" class="btn-back-hub" data-tohub="true">← Back to Group Hub</button>
+      <span style="font-family:var(--font-head);font-size:0.85rem;color:var(--gold-light)">ABOUT V-ASCENT GROUP</span>
+    </div>
+  </div>
+
+  <section style="padding:60px 0 80px"><div class="wrap" style="max-width:900px">
+    <div style="text-align:center;margin-bottom:40px">
+      <h2>About V-ASCENT GROUP</h2>
+      <p class="sub">Enterprise • Travel • Mobility • Digital Commerce</p>
+    </div>
+
+    <div style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:24px;padding:36px;box-shadow:0 20px 50px rgba(0,0,0,0.6);line-height:1.75">
+      <p style="margin-bottom:18px;color:#E2E8F0">
+        <strong>V-ASCENT GROUP</strong> is a diversified multi-service enterprise founded with a commitment to simplicity, efficiency, and community trust. Rooted in Deoria, Uttar Pradesh, we provide seamless, end-to-end solutions across international travel, mobile technology with doorstep delivery, and essential digital document services.
+      </p>
+      <p style="margin-bottom:24px;color:var(--text-mute)">
+        Whether you are booking flights to the Gulf and Southeast Asia, purchasing a new smartphone at transparent local pricing, or obtaining verified business registrations and certificates, our team delivers speed, reliability, and dedicated 24/7 WhatsApp support.
+      </p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;border-top:1px solid var(--border-gold);padding-top:24px">
+        <div>
+          <span style="font-size:0.75rem;color:var(--gold);text-transform:uppercase;font-weight:700">Registered Office</span>
+          <div style="color:#FFFFFF;font-weight:600;margin-top:4px">Baida Kunwar, Thana Surauli, Deoria, UP - 274201, India</div>
+        </div>
+        <div>
+          <span style="font-size:0.75rem;color:var(--gold);text-transform:uppercase;font-weight:700">Direct Support</span>
+          <div style="color:#FFFFFF;font-weight:600;margin-top:4px">+91 63906 30017 / +91 63906 39035</div>
+        </div>
+        <div>
+          <span style="font-size:0.75rem;color:var(--gold);text-transform:uppercase;font-weight:700">Official Email</span>
+          <div style="color:#FFFFFF;font-weight:600;margin-top:4px">vascenttravel@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a class="fab" id="fab" target="_blank" rel="noopener noreferrer">💬 WhatsApp us</a>
+
+<!-- VISA MODAL (TRAVEL PORTAL) -->
 <div class="modal-bg" id="visaModalBg" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="modal-head">
@@ -787,6 +1174,9 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
 </div>
 
 <script>
+/* ========================================================
+   GLOBAL CONFIGURATION (YOUR ORIGINAL WORKING DATA)
+======================================================== */
 var CONFIG = {
   logoImg: "data:image/jpeg;base64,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",
   phoneIntl: "916390630017",
@@ -801,6 +1191,40 @@ var CONFIG = {
   faresUpdated: "30 DEC 2026"
 };
 
+/* Phone Inventory Data (15+ Models) */
+var PHONES_FEATURED = [
+  {brand:"Apple", model:"iPhone 15 Pro", spec:"128GB • Titanium Finish • 48MP Camera", price:106999, tag:"Hot Deal"},
+  {brand:"Samsung", model:"Galaxy S24 5G", spec:"256GB • Galaxy AI • 50MP OIS • 120Hz", price:64999, tag:"Best Seller"},
+  {brand:"Xiaomi", model:"Redmi Note 13 Pro+", spec:"256GB • 200MP OIS • 120W HyperCharge", price:27499, tag:"Top Value"},
+  {brand:"OnePlus", model:"OnePlus 12R 5G", spec:"128GB • Snapdragon 8 Gen 2 • 5500mAh", price:37999, tag:"Flagship Killer"},
+  {brand:"Vivo", model:"Vivo V30 5G", spec:"256GB • Studio Aura Portrait • Slim Design", price:31499, tag:"Trending"},
+  {brand:"Motorola", model:"Moto Edge 50 Pro", spec:"256GB • 125W TurboPower • Curved Display", price:29999, tag:"High Speed"}
+];
+
+var PHONES_STOCK_LIST = [
+  {name:"iPhone 15", conf:"128GB / 256GB", price:66999, status:"In Stock (Deoria)"},
+  {name:"iPhone 13", conf:"128GB Midnight/Starlight", price:48999, status:"In Stock"},
+  {name:"Samsung Galaxy S23 FE 5G", conf:"128GB Mint/Graphite", price:38499, status:"In Stock"},
+  {name:"Samsung Galaxy A55 5G", conf:"128GB / 8GB RAM", price:34999, status:"Available on Order"},
+  {name:"OnePlus Nord 4 5G", conf:"256GB Metal Unibody", price:29999, status:"In Stock"},
+  {name:"Redmi Note 13 5G", conf:"128GB / 6GB RAM", price:15499, status:"In Stock"},
+  {name:"Realme 12 Pro+ 5G", conf:"256GB Periscope Zoom", price:28999, status:"In Stock"},
+  {name:"Vivo T3 5G", conf:"128GB Crystal Flake", price:17999, status:"In Stock"},
+  {name:"Oppo Reno 11 5G", conf:"128GB 67W SuperVOOC", price:27999, status:"Available on Order"},
+  {name:"Poco X6 Pro 5G", conf:"256GB Dimensity 8300", price:23999, status:"In Stock"}
+];
+
+/* Digital Documents Categories */
+var DOCS_CATEGORIES = [
+  {icon:"🏛️", title:"Government Certificates", items:["PAN Card (New & Correction)","Income, Caste & Domicile Certificates","Birth & Death Certificates","Aadhaar Card Address Updation assistance"]},
+  {icon:"✈️", title:"Passport & Travel Files", items:["New Tatkaal & Normal Passport Application","Passport Renewal & Damage Re-issue","Police Clearance Certificate (PCC) Appointment","Online e-Migrate Form Filling"]},
+  {icon:"💼", title:"GST & Taxation Services", items:["New GST Registration & Monthly Return Filing","MSME / Udyam Registration Certificate","Income Tax (ITR) Filing Guidance","Trade License & Food Safety (FSSAI)"]},
+  {icon:"🛡️", title:"Insurance & Registrations", items:["Two-Wheeler & Four-Wheeler Vehicle Insurance","Pravasi Bharatiya Bima Yojana (PBBY) Policies","Commercial Vehicle Fastag & Fitness Services","Health & Term Insurance Consultation"]},
+  {icon:"⚖️", title:"Affidavits & Legal Forms", items:["Notary & Affidavit Preparation assistance","Rental Agreement & Lease Drafting","Name Change & Gazette Notification work","Embassy Attestation & Apostille guidance"]},
+  {icon:"🖨️", title:"Digital Portal & Online Jobs", items:["All Central & State Govt Job Form Submissions","High-Quality Document Scanning & Color Printing","Lamination, PVC Card Printing & Urgent Xerox","Student Exam Admit Cards & University Portals"]}
+];
+
+/* Travel Portal Static Lists */
 var SLIDES = [
   {img:"", art:"plane1", title:"Millions of cheap flights. One simple search.", tag:"Best fares on domestic and international flights. Instant WhatsApp confirmation."},
   {img:"", art:"plane2", title:"Every Indian city. Every major route.", tag:"Dubai, Saudi Arabia, Bangkok, Singapore, Kathmandu and more — one message away."},
@@ -915,6 +1339,9 @@ var DUMMY_TICKETS = [
   {title:"Flight + Hotel", note:"Complete combo with verifiable PNR & hotel voucher", price:"₹800"}
 ];
 
+/* ========================================================
+   CORE APP SCRIPT (PORTAL ZOOM SWITCHING & ALL LOGIC)
+======================================================== */
 (function(){
   var $ = function(id){return document.getElementById(id)};
   var currentUser = null;
@@ -926,6 +1353,94 @@ var DUMMY_TICKETS = [
     return "https://wa.me/"+CONFIG.phoneIntl+"?text="+encodeURIComponent(finalMsg);
   };
   var inr = function(n){return "₹"+Number(n).toLocaleString("en-IN")};
+
+  /* ----- 3D PORTAL VIEW SWITCHER (ZOOM-IN EFFECT) ----- */
+  var views = {
+    hub: $("viewHub"),
+    travel: $("viewTravel"),
+    phones: $("viewPhones"),
+    docs: $("viewDocs"),
+    about: $("viewAbout")
+  };
+
+  function switchPortalView(targetKey){
+    var curActive = document.querySelector(".view-panel.active");
+    var targetEl = views[targetKey];
+    if(!targetEl || curActive === targetEl) return;
+
+    if(curActive){
+      curActive.classList.add("portal-zoom-out");
+      setTimeout(function(){
+        curActive.classList.remove("active", "portal-zoom-out");
+        targetEl.classList.add("active", "portal-zoom-in");
+        window.scrollTo({top:0, behavior:"instant"});
+        setTimeout(function(){ targetEl.classList.remove("portal-zoom-in"); }, 420);
+      }, 260);
+    } else {
+      targetEl.classList.add("active");
+      window.scrollTo({top:0, behavior:"instant"});
+    }
+  }
+
+  // Bind Portal Card Clicks (Zoom In)
+  document.querySelectorAll("[data-portal]").forEach(function(card){
+    card.addEventListener("click", function(){
+      var key = this.getAttribute("data-portal");
+      switchPortalView(key);
+    });
+  });
+
+  // Bind Back Buttons (Return to Hub)
+  document.querySelectorAll("[data-tohub]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      switchPortalView("hub");
+    });
+  });
+
+  /* ----- RENDER PHONES PORTAL DATA ----- */
+  $("phoneCardGrid").innerHTML = PHONES_FEATURED.map(function(p){
+    var msg = "Hello V-Ascent Mobiles, I want to order "+p.model+" ("+p.spec+") at offer rate "+inr(p.price)+". Please share delivery details in Deoria.";
+    return (
+      '<div class="phone-card">'+
+        '<div class="phone-top"><span class="phone-brand">'+p.brand+'</span><span class="phone-tag">'+p.tag+'</span></div>'+
+        '<div class="phone-name">'+p.model+'</div>'+
+        '<div class="phone-spec">'+p.spec+'</div>'+
+        '<div class="phone-price-box"><div><small style="font-size:0.7rem;color:var(--text-mute);display:block">Offer Rate</small><span class="phone-price">'+inr(p.price)+'</span></div><span style="font-size:0.75rem;color:#1EBE5D;font-weight:600">✓ Sealed Pack</span></div>'+
+        '<a class="btn-wa-gold" target="_blank" rel="noopener noreferrer" href="'+wa(msg)+'">Order on WhatsApp</a>'+
+      '</div>'
+    );
+  }).join("");
+
+  $("phoneTableBody").innerHTML = PHONES_STOCK_LIST.map(function(p){
+    var msg = "Hello V-Ascent Mobiles, I am inquiring about "+p.name+" ("+p.conf+"). Offer shown: "+inr(p.price)+".";
+    return (
+      '<tr>'+
+        '<td><strong>'+p.name+'</strong></td>'+
+        '<td>'+p.conf+'</td>'+
+        '<td class="price">'+inr(p.price)+'</td>'+
+        '<td><span style="color:#1EBE5D;font-weight:600">'+p.status+'</span></td>'+
+        '<td><a class="btn-gold-outline" style="padding:6px 16px;font-size:0.75rem" target="_blank" rel="noopener noreferrer" href="'+wa(msg)+'">Order on WA</a></td>'+
+      '</tr>'
+    );
+  }).join("");
+
+  /* ----- RENDER DIGITAL DOCUMENTS DATA ----- */
+  $("docGrid").innerHTML = DOCS_CATEGORIES.map(function(d){
+    var msg = "Hello V-Ascent Documents, I need assistance for "+d.title+". Please let me know required papers and process.";
+    return (
+      '<div class="doc-card">'+
+        '<div class="doc-icon">'+d.icon+'</div>'+
+        '<h3 class="doc-title">'+d.title+'</h3>'+
+        '<ul class="doc-list">'+d.items.map(function(it){ return '<li>'+it+'</li>'; }).join("")+'</ul>'+
+        '<a class="btn-gold-outline" style="margin-top:auto" target="_blank" rel="noopener noreferrer" href="'+wa(msg)+'">Apply on WhatsApp</a>'+
+      '</div>'
+    );
+  }).join("");
+
+
+  /* ========================================================
+     ORIGINAL TRAVEL PORTAL SCRIPT (PRESERVED STEP-BY-STEP)
+  ======================================================== */
   var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","DEC","Dec"];
   function etaDate(days){
     var dt = new Date();
@@ -1403,7 +1918,7 @@ var DUMMY_TICKETS = [
     return "<tr><td>"+r.fromCity+" ("+r.fromCode+") → "+r.toCity+" ("+r.toCode+")</td><td>"+r.type+'</td><td class="price">'+inr(r.price)+'</td><td><button type="button" class="btn-gold-outline" style="padding:6px 16px;font-size:0.75rem" data-wamsg="'+m.replace(/"/g,'&quot;')+'">Book on WA</button></td></tr>';
   }).join("");
 
-  $("fab").onclick = function(e){ e.preventDefault(); window.open(wa("Hello V-ASCENT TRAVEL, I have a query."), "_blank", "noopener"); };
+  $("fab").onclick = function(e){ e.preventDefault(); window.open(wa("Hello V-ASCENT GROUP, I have an inquiry."), "_blank", "noopener"); };
   $("yr").textContent = new Date().getFullYear();
 
   /* Hero Auto Slider */
