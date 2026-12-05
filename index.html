@@ -776,6 +776,200 @@ footer{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0 80px;text-alig
   </div>
 </div></section>
 </main>
+  <!-- ===== CORPORATE ABOUT SECTION (SERVING SINCE 2017) ===== -->
+<style>
+.corp-about-sec{
+  padding:48px 0 60px;
+  background:#080A10;
+  border-top:1px solid var(--border-gold, rgba(201,162,75,0.36));
+  position:relative;
+}
+.corp-about-card{
+  background:var(--bg-card, #0D111A);
+  border:1px solid var(--border-gold, rgba(201,162,75,0.36));
+  border-radius:20px;
+  box-shadow:0 18px 45px rgba(0,0,0,0.6);
+  overflow:hidden;
+}
+.about-toggle-head{
+  padding:24px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:pointer;
+  background:linear-gradient(145deg, rgba(201,162,75,0.06), rgba(13,17,26,0.95));
+  transition:background 0.2s;
+  user-select:none;
+}
+.about-toggle-head:hover{
+  background:rgba(201,162,75,0.12);
+}
+.about-toggle-left{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.about-tag-pill{
+  font-family:var(--font-head, "Cinzel", Georgia, serif);
+  font-size:0.75rem;
+  letter-spacing:0.12em;
+  color:var(--gold, #C9A24B);
+  text-transform:uppercase;
+  font-weight:700;
+}
+.about-main-title{
+  font-family:var(--font-head, "Cinzel", Georgia, serif);
+  font-size:1.6rem;
+  color:var(--gold-light, #E6C877);
+  letter-spacing:0.04em;
+  margin:0;
+}
+.about-chevron{
+  font-size:1.2rem;
+  color:var(--gold-light, #E6C877);
+  transition:transform 0.3s ease;
+}
+.corp-about-card.open .about-chevron{
+  transform:rotate(180deg);
+}
+.about-expandable-content{
+  display:block;
+  padding:0 28px 28px;
+  transition:all 0.3s ease;
+}
+.corp-about-card:not(.open) .about-expandable-content{
+  display:none;
+}
+.about-lead-para{
+  font-family:var(--font-body, "Poppins", sans-serif);
+  font-size:0.95rem;
+  color:var(--text-main, #F3F6FC);
+  line-height:1.75;
+  margin-bottom:18px;
+}
+.about-sub-para{
+  font-family:var(--font-body, "Poppins", sans-serif);
+  font-size:0.92rem;
+  color:var(--text-mute, #9BA7B9);
+  line-height:1.7;
+  margin-bottom:24px;
+}
+.about-promise-box{
+  background:rgba(255,255,255,0.025);
+  border:1px solid rgba(201,162,75,0.25);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:24px;
+}
+.about-promise-title{
+  font-family:var(--font-head, "Cinzel", serif);
+  font-size:1rem;
+  color:var(--gold-light, #E6C877);
+  margin-bottom:12px;
+  letter-spacing:0.06em;
+}
+.about-promise-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:14px;
+}
+.promise-item strong{
+  display:block;
+  color:#FFFFFF;
+  font-size:0.88rem;
+  margin-bottom:4px;
+}
+.promise-item span{
+  font-size:0.82rem;
+  color:var(--text-mute, #9BA7B9);
+  line-height:1.5;
+}
+.about-closing-note{
+  font-family:var(--font-head, "Cinzel", serif);
+  font-size:0.95rem;
+  color:var(--gold-light, #E6C877);
+  letter-spacing:0.04em;
+  margin-bottom:20px;
+}
+.about-footer-strip{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  font-size:0.84rem;
+  color:var(--text-mute, #9BA7B9);
+}
+</style>
+
+<section class="corp-about-sec" id="about-us">
+  <div class="wrap">
+    <div class="corp-about-card open" id="aboutCard">
+      <!-- Clickable Header Bar (Link style toggle) -->
+      <div class="about-toggle-head" id="aboutToggleBtn">
+        <div class="about-toggle-left">
+          <span class="about-tag-pill">WHO WE ARE • SERVING SINCE 2017</span>
+          <h2 class="about-main-title">About V-Ascent Travel</h2>
+        </div>
+        <span class="about-chevron" id="aboutChevron">▾</span>
+      </div>
+
+      <!-- Expandable Details -->
+      <div class="about-expandable-content" id="aboutContent">
+        <p class="about-lead-para">
+          <strong>V-Ascent Travel</strong> is an MSME-registered, fast-growing travel and consultancy portal dedicated to making global travel simple, accessible, and budget-friendly for everyone. Serving valued travelers since 2017, we believe that great travel experiences shouldn't come with complicated booking processes or inflated prices.
+        </p>
+
+        <p class="about-sub-para">
+          Based in <strong>Deoria, Uttar Pradesh-274001</strong>, our experienced team works with dedication to curate the lowest flight fares, verified visas for 12+ destinations, POE Emigration clearances, OK to Board (OTB) processing, embassy visa stamping, and verifiable dummy tickets. Whether you are an overseas workforce traveler heading to the Gulf, a solo explorer, or a family planning an international journey, we craft practical solutions that fit your budget and schedule.
+        </p>
+
+        <div class="about-promise-box">
+          <div class="about-promise-title">Our Promise to Every Traveler:</div>
+          <div class="about-promise-grid">
+            <div class="promise-item">
+              <strong>✓ Transparency First</strong>
+              <span>What you see is what you pay—no hidden fees or last-minute surprises.</span>
+            </div>
+            <div class="promise-item">
+              <strong>✓ Tailored Solutions</strong>
+              <span>Customizable routes, offline B2B fares, and group deals built around your needs.</span>
+            </div>
+            <div class="promise-item">
+              <strong>✓ Reliable End-to-End Service</strong>
+              <span>From ticket confirmation to document clearance, we stay connected at every step.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-closing-note">
+          "At V-Ascent Travel, we don’t just book tickets—we build trust, one journey at a time."
+        </div>
+
+        <div class="about-footer-strip">
+          <span>📍 Baida Kunwar, Thana Surauli, Deoria, UP-274001 | 📞 +91 63906 30017 / +91 63906 39035</span>
+          <a class="btn-wa-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/916390630017?text=Hello%20V-Ascent%20Travel,%20I%20would%20like%20to%20know%20more%20about%20your%20services.">
+            💬 Connect on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var card = document.getElementById("aboutCard");
+  var btn = document.getElementById("aboutToggleBtn");
+  if(btn && card){
+    btn.onclick = function(){
+      card.classList.toggle("open");
+    };
+  }
+})();
+</script>
 
 <footer><div class="wrap">&copy; <span id="yr"></span> V-ASCENT TRAVEL. All rights reserved.</div></footer>
 <a class="fab" id="fab" target="_blank" rel="noopener noreferrer">💬 WhatsApp us</a>
